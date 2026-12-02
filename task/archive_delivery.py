@@ -103,6 +103,7 @@ def stage_manifests(store,tag):
         require(existing[0]==head, "this release tag already points to a different commit")
     else:
         git(store,"push","origin",head+":"+ref)
+    git(store,"fetch","--no-tags","origin",ref+":"+ref)
     return head
 
 
