@@ -4,14 +4,15 @@ import json
 import sqlite3
 from pathlib import Path
 from shared import TASK, enc, require, sha
+from archive_state import next_id
 
 
 def snapshot(db, book_id, unit_id, actor, operation, observed_at, request_key):
     u = db.execute('SELECT body,body_sha256 FROM unit WHERE book_id=? AND id=?', (book_id, unit_id)).fetchone()
     edition = db.execute('SELECT edition_json FROM book WHERE id=?', (book_id,)).fetchone()[0]
     version = db.execute('SELECT COALESCE(MAX(version),0)+1 FROM translation_version WHERE book_id=? AND unit_id=?', (book_id, unit_id)).fetchone()[0]
-    db.execute('INSERT INTO translation_version(book_id,unit_id,version,body,body_sha256,edition_sha256,actor,operation,observed_at,request_key) VALUES(?,?,?,?,?,?,?,?,?,?)',
-               (book_id, unit_id, version, u[0], u[1], sha(edition.encode()), actor, operation, observed_at, request_key))
+    db.execute('INSERT INTO translation_version(id,book_id,unit_id,version,body,body_sha256,edition_sha256,actor,operation,observed_at,request_key) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+               (next_id(db,'translation_version'), book_id, unit_id, version, u[0], u[1], sha(edition.encode()), actor, operation, observed_at, request_key))
 
 
 def migrate(db):
@@ -46,8 +47,8 @@ def save_review(db, p):
     require(isinstance(evidence, list) and isinstance(findings, list), 'evidence and findings must be lists')
     if p['review_type'] in ('source_check', 'human'):
         require(evidence and all(isinstance(e, dict) and e.get('locator') and e.get('checked') for e in evidence), 'provide actual source locators and checks')
-    db.execute('INSERT INTO unit_review(version_id,reviewer,review_type,outcome,source_evidence_json,findings_json,note,observed_at,request_key) VALUES(?,?,?,?,?,?,?,?,?)',
-               (v['id'], p['reviewer'], p['review_type'], p['outcome'], enc(evidence), enc(findings), p['review_note'], p['observed_at'], p['request_key']))
+    db.execute('INSERT INTO unit_review(id,version_id,reviewer,review_type,outcome,source_evidence_json,findings_json,note,observed_at,request_key) VALUES(?,?,?,?,?,?,?,?,?,?)',
+               (next_id(db,'unit_review'),v['id'], p['reviewer'], p['review_type'], p['outcome'], enc(evidence), enc(findings), p['review_note'], p['observed_at'], p['request_key']))
 
 
 def verify(db):

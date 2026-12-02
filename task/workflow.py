@@ -6,6 +6,7 @@ import sqlite3
 import subprocess
 import sys
 from pathlib import Path
+from archive_state import active_db, archived, exists, store_dir
 from shared import TASK, REPO, STAGES, NOW, canon, enc, read, require, sha
 
 def one(db, sql, args=()):
@@ -49,6 +50,10 @@ def resume(db,stage,rid,project):
             return {'queue':'empty'}
         rid=row['id']
     r=one(db,'SELECT * FROM book WHERE id=?',(rid,))
+    pointer = archived(db, rid)
+    if pointer:
+        return {'id': rid, 'status': 'archived', 'revision': r['revision'],
+                'archive': dict(pointer), 'next_action': '按索引查阅此版本；需要修改时用 book_archive.py reopen 恢复本书。'}
     if stage=='sources':
         original=json.loads(r.pop('baseline_json'))
         r['catalog_record']=original['source_record']
@@ -58,6 +63,10 @@ def resume(db,stage,rid,project):
     else:
         r.pop('inventory_json')
         r['edition']=json.loads(r.pop('edition_json') or 'null')
+        if rid=='modern:elijahlist':
+            from translations.elijahlist.reader import progress
+            r.update(progress(db))
+            return r
         u=next_unit(db,rid)
         r['next_unit']=dict(u) if u else None
         if db.execute('PRAGMA user_version').fetchone()[0] >= 3:
@@ -200,9 +209,12 @@ def save(db,stage,p):
     db.execute('BEGIN IMMEDIATE')
     with db:
         r=db.execute('SELECT * FROM receipt WHERE request_key=?',(p['request_key'],)).fetchone()
+        if not r and exists(db, 'archived_receipt'):
+            r=db.execute('SELECT * FROM archived_receipt WHERE request_key=?',(p['request_key'],)).fetchone()
         if r:
             require(r['payload_sha256']==digest,'request key reused with different content')
             return {'revision':r['revision'],'replayed':True}
+        require(not archived(db, p['id']), 'reopen this archived edition before saving')
         if stage=='catalog':
             catalog_save(db,p)
         else:
@@ -227,7 +239,7 @@ def main():
     p.add_argument('--db',type=Path)
     a=p.parse_args()
     require(a.stage in STAGES,'enter a framework directory or supply --stage')
-    path=a.db or TASK/a.stage/'state.sqlite3'
+    path=a.db or active_db(a.stage)
     mode='rw' if a.command=='save' else 'ro'
     db=sqlite3.connect(path.resolve().as_uri()+'?mode='+mode,uri=True)
     db.row_factory=sqlite3.Row
@@ -240,8 +252,20 @@ def main():
             result=resume(db,a.stage,a.id,a.project)
         elif a.command=='export':
             require(a.stage=='translations' and a.id,'export requires a translation book ID')
+            pointer=archived(db,a.id)
+            if pointer:
+                from archive_assets import locate
+                import zipfile
+                with zipfile.ZipFile(locate(store_dir(),pointer['tag'],pointer)) as edition:
+                    print(edition.read('reading/translation.md').decode('utf-8'),end='')
+                return
             book=one(db,'SELECT title FROM book WHERE id=?',(a.id,))
             print('# '+book['title']+'\n')
+            if a.id=='modern:elijahlist':
+                from translations.elijahlist.reader import export
+                for article in export(db):
+                    print(article+'\n')
+                return
             for u in db.execute('SELECT id,body FROM unit WHERE book_id=? AND body IS NOT NULL ORDER BY seq',(a.id,)):
                 print('### '+u['id']+'\n\n'+u['body']+'\n')
             return
@@ -253,7 +277,9 @@ def main():
                     ['git', 'cat-file', 'blob', reference], cwd=REPO,
                     capture_output=True,
                 )
-                require(snapshot.returncode == 0, 'cannot read legacy baseline: ' + reference)
+                require(snapshot.returncode == 0, 'cannot read legacy baseline ' + reference +
+                        '. For a shallow checkout, fetch its pinned commit with: '
+                        'git fetch --no-tags --depth=1 --filter=blob:none origin ' + file['source_commit'])
                 digest = sha(snapshot.stdout.replace(b'\r\n', b'\n'))
                 require(digest == file['sha256'], 'legacy baseline hash mismatch: ' + reference)
             if a.stage=='translations':

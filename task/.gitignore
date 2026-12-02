@@ -2,4 +2,18 @@ __pycache__/
 *.sqlite3-journal
 *.sqlite3-wal
 *.sqlite3-shm
+*.hydrate.lock
+/sources/state.sqlite3
+/translations/state.sqlite3
+/sources/kim-clement/
+/translations/kim-clement/
+/sources/_tail_*.txt
+/sources/articles.jsonl
+/sources/elijahlist/*.json
+/sources/elijahlist/*.jsonl*
+/sources/elijahlist/*.zip
+/translations/elijahlist/任务.sqlite3
+/translations/elijahlist/译文/
+/translations/elijahlist/目录.md
+/translations/elijahlist/重合记录.md
 
