@@ -4,6 +4,7 @@ import sqlite3
 from pathlib import Path
 from shared import TASK, enc, require, sha
 from workflow import one
+from archive_state import active_db, archived
 import json
 
 def transfer(stage,rid,project,src,dst):
@@ -38,6 +39,7 @@ def transfer(stage,rid,project,src,dst):
             existing=dest.execute('SELECT queue_order FROM book WHERE id=?',(rid,)).fetchone()
             if existing and existing['queue_order'] is not None:
                 return key,'already registered'
+            require(not archived(source,rid),'reopen the source edition before making a new frozen handoff')
             data={'book':b,'locators':[json.loads(x[0]) for x in source.execute('SELECT detail_json FROM locator WHERE book_id=? ORDER BY seq',(rid,))]}
             require(any(x['kind']=='fulltext' for x in data['locators']),'missing fulltext evidence')
             snapshot=enc(data)
@@ -61,5 +63,5 @@ if __name__=='__main__':
     p.add_argument('--project',choices=['christian-literature-catalog','modern-christian-resources'],default='christian-literature-catalog')
     a=p.parse_args()
     upstream='catalog' if a.target=='sources' else 'sources'
-    print(*transfer(a.target,a.id,a.project,TASK/upstream/'state.sqlite3',TASK/a.target/'state.sqlite3'))
+    print(*transfer(a.target,a.id,a.project,active_db(upstream),active_db(a.target)))
 
