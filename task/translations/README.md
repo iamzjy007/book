@@ -11,7 +11,7 @@
 
 freeze 与上例共用 id、revision、request_key、observed_at、next_action；operation 设为 freeze，替换 unit/body 为 edition 和 units。edition 需包含 language、edition、source_urls、artifacts（每项 url、sha256）和 completeness（verified 为 true，scope、limits 说明边界）；可保留校本页码与版本来源全部附加信息。units 依原文顺序列出整书，每项 id、source_locator、source_anchor 都必填。首次冻结后如底本实际变化，应先另立版本迁移记录、核对原稿，再安排迁移；当前写入口只支持一个冻结版本。
 
-5. 运行 `python -X utf8 ../workflow.py resume --id lori_b:lb13` 读回；用 `python -X utf8 ../workflow.py export --id lori_b:lb13` 输出当前 Markdown 正文（包括已保存草稿）；正式交付前核 book.status 和 unit.status，并附 book.review。新事实存于本库。仓库旧 translation.md、queue.json 和脚本记录的是基线版。访问 Git 的第三方模型须同步更新后的 SQLite 再接手。完整交班操作见 [总指南](../README.md)。
+5. 运行 `python -X utf8 ../workflow.py resume --id lori_b:lb13` 读回；用 `python -X utf8 ../workflow.py export --id lori_b:lb13` 输出当前 Markdown 正文（包括已保存草稿）；正式交付前核 book.status 和 unit.status，并附 book.review。新事实存于本库。仓库旧 translation.md、queue.json 和脚本记录的是基线版。换机前将活动任务导出并推送到私仓 `bookRelease`。接手电脑拉取私仓后，从 JSONL 恢复本机 SQLite，再运行 `resume` 读取当前断点。详见[换机与交班说明](../ARCHIVES.md)。
 
 
 ## 附件优先队列
@@ -36,4 +36,10 @@ SELECT rank,title,book_id,status,next_action FROM priority_queue ORDER BY rank;
 
 当前翻译库已升级 v3。Luna 初译、Astra 对照审校和修订的请求格式、版本规则及恢复方法见 [REVIEW.md](REVIEW.md)。
 
-连续录入长书初译时，`draft` 请求可加 `"next_pending": true`，按冻结顺序把下一段尚无译文的单元存为草稿。`resume` 仍指向最早尚未自校的单元，供之后逐段复核。金·克莱门特各项的底本、译文和交付进度见[作品翻译目录](kim-clement/README.md)。
+连续录入长书初译时，`draft` 请求可加 `"next_pending": true`，按冻结顺序把下一段尚无译文的单元存为草稿。`resume` 仍指向最早尚未自校的单元，供之后逐段复核。
+
+查找金·克莱门特的作品或某一期刊文，可从[书目扫描报告](../catalog/Kim-Clement-书目扫描报告.md)和[逐条文字索引](../catalog/Kim-Clement-逐条文字索引.md)进入。两份文档中的底本相对路径供本机查阅。需要取回对应原件或定稿时，见[私有归档说明](../ARCHIVES.md)。
+
+## 《以利亚名录》全站刊文
+
+[全站增量翻译任务](elijahlist/README.md)按刊号保存断点。在新电脑上恢复后，可在本机打开 `elijahlist/目录.md` 阅读已完成的译文，或打开 `elijahlist/重合记录.md` 查阅与金·克莱门特定稿的逐段比对。
