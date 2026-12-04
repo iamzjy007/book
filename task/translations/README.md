@@ -16,6 +16,8 @@ freeze 与上例共用 id、revision、request_key、observed_at、next_action�
 
 ## 附件优先队列
 
+2026-12-04 指定优先翻译《皮斯提斯·索菲亚》《约翰密传》《保罗启示录》。保罗异象传统与拿戈玛第科普特本分别登记。底本、范围和接续入口见[本批工作说明](drafts/priority-apocrypha/README.md)。
+
 `priority_queue` 保存 `D:/work/workspace/git/priority.txt` 的用户排序，不改写原有 51 条固定翻译候选顺序。先查看：
 
 ```sql

@@ -479,24 +479,30 @@ def retire_files(store,tag):
         for row in db.execute("SELECT id,edition_json FROM book WHERE edition_json IS NOT NULL"):
             if not state.archived(db,row["id"]):
                 for item in json.loads(row["edition_json"]).get("artifacts",[]):
-                    if item.get("local_path"):
-                        keep.add(item["local_path"])
+                    if assets.original_path(item):
+                        keep.add(assets.original_path(item))
         for item in idx["books"]:
             ref=state.archived(db,item["book_id"])
             require(ref and ref["sha256"]==item["sha256"],"activate the matching edition first")
     for e in idx["books"]:
         group=e["book_id"].split(":")[-1]
-        if not e["book_id"].startswith("modern:kim-clement:"):
+        if e["book_id"] in assets.PRIORITY_EDITIONS:
+            name=assets.PRIORITY_EDITIONS[e["book_id"]]
+            roots=[]
+            exact={assets.PRIORITY_DRAFTS+name+".md","task/sources/priority-apocrypha/"+name+".json"}
+        elif e["book_id"].startswith("modern:kim-clement:"):
+            roots=["task/translations/kim-clement/"+group+"/"]
+            if "sources" in e["stages"]:
+                roots.append("task/sources/kim-clement/"+group+"/")
+            exact=set()
+        else:
             continue
-        roots=["task/translations/kim-clement/"+group+"/"]
-        if "sources" in e["stages"]:
-            roots.append("task/sources/kim-clement/"+group+"/")
         with zipfile.ZipFile(assets.locate(store,tag,e)) as z:
             for member,digest in json.loads(z.read("checksums.json")).items():
                 if not member.startswith("files/"):
                     continue
                 rel=member[6:]
-                if not rel.startswith(tuple(roots)) or rel in keep:
+                if (rel not in exact and not rel.startswith(tuple(roots))) or rel in keep:
                     continue
                 if group in assets.REUSE and rel=="task/translations/kim-clement/"+group+"/"+Path(rel).name and Path(rel).name in assets.PARALLEL_FILES:
                     continue

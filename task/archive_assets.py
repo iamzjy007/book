@@ -18,6 +18,17 @@ PRIVATE_REPO = "iamzjy007/bookRelease"
 REUSE = ("prophecy-archive", "elijah-list", "identity-network-selections",
          "newsletters-selections", "partner-emails-selections")
 PARALLEL_FILES = ("分篇译文.jsonl", "对照审校.jsonl", "核校底本.jsonl.gz")
+PRIORITY_EDITIONS = {
+    "root:pistis-sophia": "pistis-sophia",
+    "root:apocryphon-john": "apocryphon-john",
+    "eclavis_a10:ECCA-818": "visio-pauli",
+    "eclavis_a10:ECCA-850": "apocalypse-paul-coptic",
+}
+PRIORITY_DRAFTS = "task/translations/drafts/priority-apocrypha/"
+
+
+def original_path(artifact):
+    return artifact.get("local_path") or artifact.get("path")
 
 
 def tag_name(tag):
@@ -95,8 +106,8 @@ def make_book(t, s, bid, out, tag):
     require(scope["verified"] and scope["scope"], "missing verified edition scope: " + bid)
     originals = {}
     for a in edition["artifacts"]:
-        require(a.get("local_path") and a.get("sha256"), "freeze a local original before archiving: " + bid)
-        p = within(REPO, a["local_path"])
+        require(original_path(a) and a.get("sha256"), "freeze a local original before archiving: " + bid)
+        p = within(REPO, original_path(a))
         originals[p] = a["sha256"]
     require(originals, "empty source edition")
     source_id = book["source_record"].removeprefix("sqlite:sources/")
@@ -110,6 +121,15 @@ def make_book(t, s, bid, out, tag):
         meta["source_revision"] = s.execute("SELECT revision FROM book WHERE id=?", (bid,)).fetchone()[0]
     owned = set(originals)
     group = bid.split(":")[-1]
+    if bid in PRIORITY_EDITIONS:
+        reader = within(REPO, PRIORITY_DRAFTS + PRIORITY_EDITIONS[bid] + ".md")
+        text = reader.read_text("utf8")
+        bodies = t.execute("SELECT id,body FROM unit WHERE book_id=? ORDER BY seq", (bid,))
+        expected = "".join("\n## " + uid + "\n\n" + body + "\n" for uid, body in bodies)
+        require(text[text.index("\n## "):] == expected, "reader differs from latest database edition: " + bid)
+        owned.add(reader)
+        for name in ("README.md", "复校术语.md", "Astra复校记录.md"):
+            owned.add(within(REPO, PRIORITY_DRAFTS + name))
     if bid.startswith("modern:kim-clement:"):
         folder = within(TASK / "translations" / "kim-clement", group)
         owned.update(files_in(folder))
