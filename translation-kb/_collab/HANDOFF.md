@@ -1,13 +1,15 @@
 # Translation KB 协作交接单（HANDOFF）
 
-- `CURRENT_ROUND`: `Round 08`
-- `BALL_OWNER`: `CODEX`
-- `STATUS`: `READY_FOR_CODEX`
+- `CURRENT_ROUND`: `Round 08 (Revised Draft)`
+- `BALL_OWNER`: `ARCHITECT`
+- `STATUS`: `REVISED_PLAN_PENDING_CONSENSUS`
 - `ARCHITECT`: Antigravity
 - `EXECUTOR`: Codex
-- `UPDATED_AT`: `2026-12-22 08:50 UTC+8`
-- `LAST_REVIEW`: [deliveries/round-07-review.md](deliveries/round-07-review.md)（**Round 07 `ACCEPTED`**，242/242 全绿，零冻结区漂移）
-- `CONSENSUS_BASIS`: [TRILATERAL_CONSENSUS_V25.md](TRILATERAL_CONSENSUS_V25.md) · [UPGRADE_PLAN_NEXT.md](UPGRADE_PLAN_NEXT.md)
+- `UPDATED_AT`: `2026-12-25 20:35 UTC+8`
+- `LAST_REVIEW`: [deliveries/round-07-review.md](deliveries/round-07-review.md)（**Round 07 `ACCEPTED`** + **G0 跨平台基线修复 `45c24db` 已合入推送**，Windows/Linux `243/243` 全绿）
+- `CONSENSUS_BASIS`: [TRILATERAL_CONSENSUS_V25.md](TRILATERAL_CONSENSUS_V25.md) · [UPGRADE_PLAN_NEXT.md](UPGRADE_PLAN_NEXT.md)（2026-12-25 融合修订版）
+
+> **当前暂停提示**：本交接单已结合外部多方评审（异写四分法、家族级留出集前置冻结、双盲核验 `unknown` 与轻量命题卡、非教条化 `cuv_density`）完成修订，当前处于 **`REVISED_PLAN_PENDING_CONSENSUS`（待项目主集思广益与三方确认）** 状态；**尚未授权开工**，待项目主拍板并将 `BALL_OWNER` 切换为 `CODEX` 后再执行。
 
 ---
 
@@ -25,7 +27,12 @@ Round 07（Phase 1）全部 10 项发布保护、账务真相与公共经文解�
 
 ## 二、Round 08 详细任务单（U2.1–U2.5）
 
-### `U2.1`（R06, R15, R35 + R36 篇内/接口 + Round 07 P2 收口）：实体消歧、分级异写放行与软提示净化
+### `U2.0`（前置防污染）：家族级盲评留出集索引与错借/异写基准冻结
+
+- 按 `family_id`（作品/作者/转载去重家族）在仓库外或脱敏索引中冻结四体裁盲评留出集清单（含 `sample_id, family_id, profile, source_sha256`，私有正文不入公共仓库），保证留出样本永不进入规则、范例或后续记忆库；
+- 建立 30–50 条最小对比错借与异写边界基准集（覆盖 `armor` 三义、`LORD/lord`、`Syria`、`Anointed`、`Hebron`、`Arius`、`Mark`、篇内当代同名人物等），作为 `U2.1` 及 Round 09 记忆试验的回归锚点。
+
+### `U2.1`（R06, R15, R35 + R36 篇内/接口 + Round 07 P2 收口）：实体消歧、异写四分法与软提示净化
 
 1. **Round 07 结转 3 项轻微 P2 收口**：
    - `config/qa_patterns.toml`：按架构师对 Report §6.3 的裁定，从默认 `[short_foreign]` 中移除 `Amen` 与 `Selah`（仅保留 `ancient_lit`、`theology` 正文的拉丁教义短语 `Sola Gratia`、`Ex nihilo`；个别书目确需保留英文 `Amen`/`Selah` 时通过 `qa_exempt_terms` 显式豁免）。
@@ -42,13 +49,13 @@ Round 07（Phase 1）全部 10 项发布保护、账务真相与公共经文解�
    - **`Mark` 排除规则精化（R06）**：在 `config/qa_patterns.toml` / `kb/lexicon.py` 精确区分祈使宾语（`Mark the day/date/word/words/spot` → 排除）与人物同位语（`Mark the evangelist/apostle/disciple/gospel writer` → 保留圣经人名 `马可`）。
    - **无 `cue` 泛义单词软提示净化（R35）**：对带有正面 `cue` 约束、且本次命中为单 token 触发（如 `sense-108` 的 `bless`、`sense-106` 的 `comfort`、`sense-019`/`sense-073` 的 `burden`、`sense-037`/`sense-046` 的 `mercy`、`sense-041` 的 `redeemer` 等短语/整句型词条）而在上下文窗口内零 `cue` 命中的情况，直接抑制不再降级输出 `SOFT_HINT`（如 `"May the LORD bless you."` 绝不再弹出“咒诅你们的，要为他祝福”）；在报告中诚实列明对既有测试与 `triage` 路由分流的影响。
 
-3. **`sources/lexicon/canon-proper-names.tsv` 审定与全链路分级异写放行（R06, R15）**：
-   - 更新 `sources/lexicon/canon-proper-names.tsv` 并通过 `maintenance/build_canon.py` 重建 `data/scripture-canon.sqlite3`：
-     - `Anointed`：加 `[CONTEXT_CHOICE]`，`zh_alt_json` 补 `["受膏的人","基督"]`（主译 `受膏者`，兼顾“我受膏的人”等合法直译）；
-     - `LORD`：加 `[CONTEXT_CHOICE]`，`zh_alt_json` 补 `["主"]`（主译 `耶和华`，注记旧约四字神名作“耶和华”，先知话语全大写呼告/新约语境可依原文作“主”）；
-     - `LORD of Armies`（含 `Lord of Hosts` 变体）：加 `[CONTEXT_CHOICE]`，`zh_alt_json` 补 `["万军之主"]`（主译 `万军之耶和华`，注记旧约作“万军之耶和华”，新约雅5:4语境可作“万军之主”）；
-     - 保持 `Hebron`（`人名/地名`，`希伯伦` / `希伯仑`）与 `ancient-lit-terms.tsv` 中的 `Arius`（4 世纪教父史 `亚流` vs 马加比书斯巴达王 `阿利乌`）等**非可互换多所指条目**为 `CONTEXT_CHOICE` 且**禁止无条件互换**。
-   - `kb/pipeline.py`（`_check`、`_patch`）与 `kb/qa_gate.py`：对允许同义/旧和合本拼写互换的 `HARD_LOCK` 条目，校验全链路改为接受 **`allowed_forms = {preferred_zh} | set(variants_zh)`**（彻底放行 `Cyrus → 塞鲁士|古列`、`Reuben → 吕便|流便`、`Syria → 亚兰|叙利亚`、`Sea of Galilee → 加利利海|加利利的海`、`Goshen → 歌珊|歌珊地`、`Ammonites → 亚扪人|亚扪`、`Salt Sea → 盐海|死海`）；同时编写负例断言确保 `Hebron` 人/地与 `Arius` 双时代**不会**被错误当作可无条件互换的 `HARD_LOCK` 放行。
+3. **`sources/lexicon/canon-proper-names.tsv` 审定与“异写四分法”全链路落地（R06, R15 · 采纳外部评审升级）**：
+   - **摒弃粗放 `allowed_forms = preferred ∪ variants`！** 在 `sources/lexicon/canon-proper-names.tsv`（或伴生关系字段/显式标签）中将全部含 `variants_zh` 的条目划分为四种关系并按规则执行：
+     1. **`ORTHOGRAPHIC`（同所指拼写异体，允许自动放行）**：如 `Cyrus → 塞鲁士 / 古列`、`Reuben → 吕便 / 流便`、`Sea of Galilee → 加利利海 / 加利利的海`、`Goshen → 歌珊 / 歌珊地`、`Ammonites → 亚扪人 / 亚扪`；仅此类别在 `HARD_LOCK` 校验与补丁核验中放行 `allowed_forms`；
+     2. **`EDITION_BOUND`（时代或底本绑定，严禁无条件互换）**：如 `Syria → 旧约亚兰 / 新约叙利亚`、`Salt Sea → 盐海 / 死海`；保留时代/底本边界告警，不盲目视为无条件等价；
+     3. **`CONTEXT_SENSE`（语境/神学指称选择，统一 `CONTEXT_CHOICE`）**：`Anointed`（`受膏者` + `["受膏的人","基督"]`）、`LORD`（`耶和华` + `["主"]`）、`LORD of Armies` / `Lord of Hosts`（`万军之耶和华` + `["万军之主"]`）；附适用条件与反例，交语境与人工裁决；
+     4. **`NOT_EQUIVALENT`（同形异人/异地或双时代冲突，严禁互换）**：如 `Hebron`（`人名/地名`，`希伯伦` vs `希伯仑`）与 `ancient-lit-terms.tsv` 中的 `Arius`（4 世纪教父史 `亚流` vs 马加比书斯巴达王 `阿利乌`）；编写负例断言确保绝不被当作可互换异写放行。
+   - 重建 `data/scripture-canon.sqlite3` 并通过 `validate_v2` 校验。
 
 ---
 
@@ -79,7 +86,7 @@ Round 07（Phase 1）全部 10 项发布保护、账务真相与公共经文解�
      - **严格双盲物理隔离（核心硬红线）**：
        - **Pass A（`logic_audit_source`）**：请求体**仅包含**英文待核段与 `verification_questions`（绝不含任何中文译稿）；产出源文事实表。
        - **Pass B（`logic_audit_target`）**：请求体**仅包含**中文定稿段与通用匿名槽位大纲（**绝不含英文原文、源文事实表、初译稿或任何源文槽位值！**）；产出译文事实表。
-       - **Deterministic Python Diff**：由纯 Python 归一化差分器比对同段源/译事实表，检出槽位冲突或 `?` 不确定槽，输出带 `seg_no`、`clause`、`slot`、`source_value`、`source_span`、`target_value`、`target_span`、`severity`、`code="SEMANTIC_AUDIT_MISMATCH"` 的结构化报告。
+       - **Deterministic Python Diff + 轻量命题卡与 `unknown` 显式保留**：由纯 Python 归一化差分器比对同段源/译事实表，检出槽位冲突或 `unknown` / `?` 不确定槽，输出带 `seg_no`、`clause`、`slot`、`source_value`、`source_span`、`target_value`、`target_span`、`severity`、`code="SEMANTIC_AUDIT_MISMATCH"` 的结构化命题卡报告；**严禁将“两模型意见一致”当作独立真值**，无法判定处一律显式 `unknown → 转人工审读`；默认仅在高危段与含逻辑算子段启用（普通段支持按比例抽样校准漏检率，不默认全篇翻倍调用）。
    - **接入 `pipeline.py` / `packet.py` / `transport.py` / `cli.py`**：
      - 解除 Round 07 对非空 `optional_logic_audit` 的“未实现即报错”占位熔断：
        - 当 `routing.toml` 中该体裁 `optional_logic_audit` 为空 `[]` 时，跳过 Stage 4（零额外开销，向后兼容既有流程）；
@@ -102,7 +109,7 @@ Round 07（Phase 1）全部 10 项发布保护、账务真相与公共经文解�
      - 注意 `case_sensitive` 规则：`theology` 与 `sermon` 词条不同于古籍专名，除触发词含神圣代词/大写专称（`\b(?:My|Me|Your|His|LORD)\b`）外，默认按大小写不敏感匹配，确保句首大写与句中小写均可命中；
      - 重新编译 `data/knowledge-rules.sqlite3` 并通过 `build_knowledge --check`（确保 `translation_memory = 0`），验证四个体裁均具备实质专属词表或领域规则覆盖（`ancient_lit`、`theology`、`sermon` 均有独立体裁词条，`prophetic` 协同共享 `all` 惯用语与体裁裁决）。
 2. **消灭 `config/profiles/*.toml` 全部死字段（R29 · 单参数差分验证）**：
-   - `cuv_density`：在 `kb/packet.py` 中根据体裁的 `cuv_density`（`0.60 / 0.75 / 0.90`）动态生成体裁风格控制说明注入提示词（低/中/高和合本语域密度指引清晰可辨）；
+   - `cuv_density`：在 `kb/packet.py` 中根据体裁的 `cuv_density`（`0.60 / 0.75 / 0.90`）动态生成体裁风格控制说明注入提示词（**明确其仅为实验性语域配置参数，绝不作为可计量的质量分数或自动放行门槛**，真实译质由后续忠实度/自然度/朗读可理解度分维度盲评裁定）；
    - `allow_typo_fix`：在 `kb/packet.py` 注入明确约束，并在 `kb/pipeline.py` 补丁/修订检查中对 `allow_typo_fix = false`（`ancient_lit`、`theology`）拒绝以“修正原文笔误/改写底本”为由的无依据篡改补丁（保留显式异文校勘记号则允许）；
    - `length_ratio_min` / `length_ratio_max`：按体裁在 `config/profiles/*.toml` 中配置有依据的差异化阈值（如 `ancient_lit` 适度放宽以容纳校勘注记、`theology` 收紧以防漏译定义、`prophetic`/`sermon` 适配口语韵律），确保 `kb/qa_gate.py` 始终按目标 `profile` 动态读取，彻底消除全局硬编码覆盖；
    - `qa_exempt_terms` & `qa_extra_forbidden_terms`：在 `kb/qa_gate.py` 完整贯通语域检查与短外文白名单；

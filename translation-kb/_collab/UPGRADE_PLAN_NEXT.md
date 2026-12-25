@@ -1,9 +1,9 @@
 # Translation KB 下一阶段升级规划（v2.5 → v3.0 Upgrade Blueprint）
 
 - **制定方**：Antigravity（Architect）
-- **制定时间**：2026-12-21（UTC+8）
-- **规划依据**：[ARCHITECTURE_V2.md](ARCHITECTURE_V2.md) · [Round 05 结项验收](deliveries/round-05-review.md) · [Round 06 独立评测](deliveries/round-06-evidence/独立评测.md) · [R01–R35 逐项复核表](deliveries/round-06-review-matrix.md)
-- **当前状态**：**`Round 07 ACCEPTED — Round 08（Phase 2）正式启动`**（三方一致确认书见 [TRILATERAL_CONSENSUS_V25.md](TRILATERAL_CONSENSUS_V25.md)；Round 07 验收见 [round-07-review.md](deliveries/round-07-review.md)；基线锚点 `D:\AntigravityProjects\translation-kb-anchors\round05-baseline-20261221` 完好）
+- **修订时间**：2026-12-25（UTC+8；吸收多方外部评审精华，在 Round 07 + G0 跨平台全绿基线 `45c24db` 上完成融合修订）
+- **规划依据**：[ARCHITECTURE_V2.md](ARCHITECTURE_V2.md) · [Round 05 结项验收](deliveries/round-05-review.md) · [Round 06 独立评测](deliveries/round-06-evidence/独立评测.md) · [R01–R35 逐项复核表](deliveries/round-06-review-matrix.md) · [Round 07 验收](deliveries/round-07-review.md)
+- **当前状态**：**`Round 07 + G0 ACCEPTED（243/243 跨平台全绿）— Phase 2–5 蓝图已融合修订，待集思广益与三方确认后启动 Round 08`**（三方一致确认书见 [TRILATERAL_CONSENSUS_V25.md](TRILATERAL_CONSENSUS_V25.md)；基线锚点 `D:\AntigravityProjects\translation-kb-anchors\round05-baseline-20261221` 完好）
 
 ---
 
@@ -12,11 +12,11 @@
 Codex 的独立评测精准指出了 v2 的真实水位：当前处于 **Level 3（单人有人监督的可审计工作流）**，尚未达到 **Level 4（经实证验证、可放心交付、账实相符的领域生产系统）**。
 
 下一阶段升级（v2.5 → v3.0）确立 **五条不可动摇的架构铁律**：
-1. **核心零臃肿铁律**：核心引擎始终坚守 **Python 3.11+ 标准库 + SQLite FTS5**；所有外部 NLP/向量/推理/CAT 工具一律通过只读侧车（Sidecar）或可选插件隔离，绝不污染核心交付链路。
-2. **先堵放行漏洞，再谈增效扩模型**：严守“交付安全 → 实体与语义保真 → 检索与提示瘦身 → 科学盲评 → 实证调优”的顺序；在没有证明“不放行错稿”前，绝不堆叠更多模型或复杂多智能体。
-3. **规则与模型各司其职**：确定性规则负责 100% 精准拦截机械/结构/书卷/标记/账务错误；深层语义关系（施受角色、否定辖域、条件方向、神学归属）不靠脆弱正则硬凑，而是升级为**“源文逻辑触发清单 + 独立双盲结构化事实核验（`kb/semantic_audit.py`）”**。
-4. **账实相符，证据先行**：绝不把离线代理估算、模拟账单或 29 条范例自检当成真实节费或译质胜率；一切经济性与质量结论必须以**独立隔离留出集 + 真实双评者盲评 + 全尝试账本实扣**为唯一裁判。
-5. **向下兼容与可回滚**：继续保持 `bible-style.sqlite3` 零改动，保持旧 CLI 子命令签名向后兼容；每个里程碑均可独立验收、独立回滚。
+1. **核心零臃肿铁律（防过度工程）**：核心引擎始终坚守 **Python 3.11+ 标准库 + SQLite FTS5**；所有外部 NLP/向量/推理/CAT/版式工具一律通过可选侧车（Sidecar）或独立虚拟环境隔离，绝不污染核心交付链路；现阶段坚决不一次性扩张 20+ 张复杂大表、不先建向量服务、不建多人 Web 后台、不在海量双审语料前做模型微调。
+2. **先堵放行漏洞，再谈增效扩模型**：严守“跨平台可复现基线（G0，已完成）→ 交付安全（Phase 1，已完成）→ 实体关系与语义保真 + 留出集前置冻结（Phase 2）→ 检索差异卡与可撤销防错借记忆（Phase 3）→ 两阶段盲评与主动学习飞轮（Phase 4）→ 真实实证与不唯小模型教条定型（Phase 5）”的顺序。
+3. **规则与模型各司其职，不迷信“双模型一致”**：确定性规则负责 100% 精准拦截机械/结构/书卷/标记/账务错误；深层语义关系（施受角色、否定辖域、条件方向、神学归属）升级为**“源文逻辑触发清单 + 物理双盲结构化事实核验与轻量命题卡（`kb/semantic_audit.py`）”**——显式保留 `unknown → 转人工`，绝不把两个共享偏见的模型意见一致当作独立真值。
+4. **账实相符，证据先行，破除路线教条**：绝不把离线估算、`cuv_density` 浮点数或范例自检当成真实译质胜率；一切路线选择（异构路由 vs 同源同预算旗舰直译）必须以**提前冻结的家族级隔离留出集 + 真实双评者分维度盲评（忠实度 / 自然度 / 朗读可理解度）+ 含重试与人工修订分钟数的全尝试实际总成本**为唯一裁判。
+5. **可撤销复利与向下兼容**：继续保持 `bible-style.sqlite3` 零改动与旧 CLI 向后兼容；翻译记忆走 **`off → shadow → review → draft` 四档灰度 + 5 维冲突拦截 + 即时撤回遮罩**，每条跨篇判例须带正例与反例，绝不把旧稿直接当“黄金语料”。
 
 ---
 
@@ -24,11 +24,11 @@ Codex 的独立评测精准指出了 v2 的真实水位：当前处于 **Level 3
 
 | 阶段 | 对应路线 | 预计轮次与工期 | 覆盖复核项 | 核心目标（从现状到升级态） |
 | :-: | --- | --- | --- | --- |
-| **Phase 1** | **路线 A：10 项发布保护与账务加固 + 公共经文解析前置** | **Round 07**（分 4 包独立验收，约 2–3 天估计） | `R01, R02, R03, R04, R05, R07, R08, R09, R22, R33` + **前置 `R14` 公共解析** | 彻底清零 10 项交付安全与账务隐患（跨篇串稿、未决外流、经卷互换、死局状态、假安全开关、账实错位与写锁 I/O）；前置统一 66 卷中文简称、CJK 左词界、`N章/篇M节` 与译本标签解析。 |
-| **Phase 2** | **路线 B：实体消歧、语义核验与体裁深度** | **Round 08**（约 3–4 天估计） | `R06, R14（旧稿诊断）, R15, R16, R17, R21, R29, R35` + `R36`（篇内/跨章接口） | 消除 28/132 枚短专名大写地雷、现代同名误锁、可互换合法异写误杀与泛动词软提示污染；上线双层语义核验协议与神学/讲道专属词表。 |
-| **Phase 3** | **路线 C：检索增强、路由解耦与上下文瘦身** | **Round 09**（约 2–3 天估计） | `R12, R13, R18, R19, R20, R30, R32` + `R36, R37` | 激活 `quotes_fts`（严守 8 词步长 1 + 2–7 词整节）补齐召回；分离长度与语义风险；Tier 1 严格 9 字段无损压缩（实测 -50%～52%）；分批断点与只读同书记忆/跨章连续性（以双键契约为前置）。 |
-| **Phase 4** | **路线 D：科学盲评、飞轮闭环与记忆精化** | **Round 10**（约 2–3 天估计） | `R10, R11, R23, R24, R28（工具层）, R31, R34` | 根治评测泄漏与统计失真；实现两阶段封存盲评；升级飞轮冲突图与 HIGH 段采集；区分 `LORD`/`lord` 精确记忆主键。 |
-| **Phase 5** | **路线 E：真实实证、可选工具与出版往返** | **Owner 授权实验**（1–2 周） | `R25, R26, R27, R28（真人双评）, R37` + 5 篇预试 / 40 篇盲测 | Git 恢复锚点；5 篇真实模型预试 → 40 篇四条件（A/B/C/D）双评者盲评；OmegaT + Okapi + EPUBCheck 跨软件验收；按需校准本地 QE 与隔离验证 KJV。 |
+| **G0 + Phase 1（已完成）** | **跨平台可复现基线 + 10 项发布保护与账务加固 + 公共经文解析** | **Round 07 + G0（已验收 `45c24db`）** | `R01–R05, R07–R09, R14（解析）, R22, R33` + G0 | 10 项交付/账务隐患清零；LF 规范化 `rules.sql`/`scripture-terms.txt` 与 `.gitattributes`、跨平台 `kb.scratch_dir()` 与 `.resolve().as_uri()` 落地，Windows/Linux 全量 `243/243` 通过。 |
+| **Phase 2** | **路线 B：异写四分法消歧、双盲事实账本、留出集前置冻结与四体裁深化** | **Round 08**（约 3–4 天估计） | `R06, R14（旧稿诊断）, R15, R16, R17, R21, R29, R35` + `R36`（接口）+ 留出集冻结 | 消灭 28/132 枚短专名大写地雷与泛动词污染；**以“异写四分法”替代粗放放行**；上线带 `unknown` 显式待审与轻量命题卡的双层语义核验；**并行冻结家族级盲评留出集防污染**；编译神学/讲道词表并消除死配置。 |
+| **Phase 3** | **路线 C：`quotes_fts` 见证差异卡、路由解耦、提示瘦身与可撤销判例记忆** | **Round 09**（约 3–4 天估计） | `R12, R13, R18, R19, R20, R30, R32` + `R36, R37` + `vNext` 记忆核心 | 激活 `quotes_fts`（8 词步长 1 + 2–7 词整节）并输出**经文/异版差异卡**；古籍默认“质量优先”；Tier 1 严格 9 字段无损压缩（-50%～52%）；**以 `vNext` 四档灰度（`off→shadow→review→draft`）+ 5 维冲突拦截 + 即时撤回遮罩 + 正反例判例法重塑同书/跨章记忆**。 |
+| **Phase 4** | **路线 D：两阶段盲评、主动学习审校队列、负反馈飞轮与双键记忆** | **Round 10**（约 2–3 天估计） | `R10, R11, R23, R24, R28（工具层）, R31, R34` | 依托 Phase 2 冻结留出集落地 cESA 两阶段封存盲评；**飞轮新增“无须改动”负反馈与“风险×不确定度×影响面”主动学习人工审校优先队列**；`LORD/lord` 精确键与折叠召回键分离。 |
+| **Phase 5** | **路线 E：真实盲评定型（破除路线教条）、可选侧车与出版往返** | **Owner 授权实验**（1–2 周） | `R25, R26, R27, R28（真人双评）, R37` + 5 篇预试 / 40 篇对照 | 先跑 30–50 条错借风险离线实验一；再做 5→40 篇分维度盲评（忠实度 / 自然度 / 朗读可理解度 + 人工修订分钟数 + 含重试实际总成本），同源公平对比旗舰直译与异构/记忆路线；OmegaT + Okapi + EPUBCheck 往返；按需校准本地 QE 与隔离验证 KJV。 |
 
 ---
 
@@ -63,101 +63,107 @@ Codex 的独立评测精准指出了 v2 的真实水位：当前处于 **Level 3
 
 ---
 
-### Phase 2（Round 08）：实体消歧、语义核验协议与四体裁深度（Track B）
+### Phase 2（Round 08）：异写四分法消歧、双盲事实账本、留出集前置冻结与四体裁深化（Track B）
 
 #### 任务分解
-- **`U2.1`（R06, R15, R35）实体消歧三步法、合法异写通行与软提示净化**：
+- **`U2.0`（前置防污染）家族级盲评留出集索引冻结**：
+  - 不等到 Round 10 才封存测试集！在 Round 08 并行期按 `family_id`（作品/作者/转载去重家族）冻结四体裁独立留出样本索引（仅存脱敏元信息与 `source_sha256` 清单，私有正文放仓库外），确保留出篇永不进入规则、范例或记忆库；同时建立 30–50 条人工标注的“错借与异写边界正反例”（涵盖 `armor` 三义、`LORD/lord`、`Syria`、`Anointed`、`Hebron`、`Arius`、`Mark`、篇内当代同名人物等）作为后续回归锚点。
+- **`U2.1`（R06, R15, R35 + R36 接口 + Round 07 P2 收口）实体消歧三步法、异写四分法与软提示净化**：
+  - Round 07 结转 3 项 P2 收口：从默认 `[short_foreign]` 移除 `Amen`/`Selah`；`resolve_segment` 兼容章节目全角冒号 `3：16`；只读 `status()` 兼容未迁移只读 `v0` 旧作业、`flywheel._records` 无条件拦截残余 `qa_gate.FLAG`。
   - `kb/lexicon.py`：
-    1. 修复 28 个短专名（≤4 字母如 `Ai/Ar/Ur/Dan/Job`）的无条件全大写扩展：仅当 `len(phrase) >= 5` 或当前子句整体处于全大写强调态时才匹配全大写；
+    1. 修复 28 个 ≤3 字母及 132 个 ≤4 字母短专名（如 `Ai/Ar/Ur/Dan/Job`）的无条件全大写扩展：仅当 `len(phrase) >= 5` 且处于全大写强调态，或正规首字母大写拼写时才入候选，**全大写句本身绝不构成圣经语境证据**；
     2. 扫描前先用 `segmenter.references()` 遮蔽**行内经文引用跨度**（根治 `Read Romans 5:1.`、`Read John 3:16.`）；
-    3. 增加篇级实体记忆：同一篇内首次出现 `Elon Musk` / `Kim Clement`（当代姓氏或现代称谓）后，后续单独出现的 `Elon` / `Clement` 自动继承当代实体标签并降级为非锁定提示，不回退圣经人名；
+    3. 增加篇级当代实体跟踪 + `R36` 跨章连续性只读接口（默认关闭）：同一篇内首次出现 `Elon Musk` / `Kim Clement` 后，后续单独出现的 `Elon` / `Clement` 自动继承当代实体标签降为 `SOFT_HINT`（不回退锁成圣经人名），遇显式经文直引块可局部重置；
     4. 修复 `Mark` 排除规则：区分祈使宾语（`Mark the day/date/word`）与人物同位语（`Mark the evangelist/apostle/disciple`）；
-    5. 净化 `SOFT_HINT`：带正面 `cue` 约束且为泛义单动词/单名词的词条（如 `sense-108` 的 `bless`），无 `cue` 命中时直接抑制，杜绝“祝你蒙福”弹出“咒诅你们的”。
-  - `sources/lexicon/canon-proper-names.tsv` + `kb/qa_gate.py` + `kb/pipeline.py`：
-    1. 审定高频误锁组（`Anointed`、`LORD`、`Lord of Hosts`、`Elon`、`Clement`），将高多义称号类条目统一标为 `CONTEXT_CHOICE` 并补齐合理异写集；
-    2. `pipeline._check`、`pipeline._patch` 与 `qa_gate` 全链路升级为接受 **`allowed_forms = {preferred_zh} | set(variants_zh)`**，彻底解决 `Cyrus→古列`、`Syria→叙利亚`、`Anointed→我受膏的人` 合法异写被误拒问题。
-- **`U2.2`（R14）统一结构段账与中文出处规范化**：
-  - `kb/segmenter.py` 扩展可逆中文译本标签识别（含 `扩充本经典版（AMPC）`、`AMPC（经典版扩充本）`、`NKJV（新英王钦定本）` 等常见变体）与异常残缺日期（如 `-17-26`）预警诊断；
-  - 在 `gate_document` 增加独立出处坐标序列与首尾结构校验，实测复验 Lori `63, 76, 90, 128` 及未见样本，确保不再出现 `Lori 090` 式双错互抵。
-- **`U2.3`（R16, R17）双层语义核验协议（正式激活 `optional_logic_audit`）**：
-  - **Layer 1（确定性减误报 + 高危算子清单）**：
-    - `config/qa_patterns.toml` & `kb/qa_gate.py`：新增固定否定意译结构识别（`not ... until` 配 `直到……才`、`none but / nothing but` 配 `只有/唯有/除……外`、`fail to` 配 `未能` 等），消除 `P08`/`S08` 忠实意译误拒；
-    - `kb/triage.py`：识别高危逻辑算子（部分否定 `not every/not all`、必要条件 `only if`、嵌套引语否定、关系从句施受反转、对比定义 `distinguishes X from Y`、`objection assumes`），不仅提升风险分，而且在段落简报生成**结构化核查问题列表 `verification_questions`** 供终审阶段逐项回答。
-  - **Layer 2（独立双盲结构化事实核验 `kb/semantic_audit.py`）**：
-    - 吸收并产品化仓库既有 `research/meaning.py` 架构：定义标准事实槽 Schema（`clause, speaker, agent, patient, polarity, scope_order, condition_direction, quantity_bindings, attribution`）；
-    - 作为正式第 4 可选模型阶段 `logic_audit` 接入 `pipeline.py`（对应 `routing.toml` 中的 `optional_logic_audit`）：**先仅凭英文抽源文事实表，再独立仅凭中文抽译文事实表**（禁止后者看前者或照抄判断），最后由纯 Python 确定性差分器输出带原文跨度定位的冲突清单！支持网页接力 `export-stage logic_audit / import-stage logic_audit` 与离线 Mock 完整回归。
+    5. 净化 `SOFT_HINT`：带正面 `cue` 约束且为单 token 触发的整句/短语型词条（如 `sense-108` 的 `bless`），无 `cue` 命中时直接抑制，杜绝“祝你蒙福”弹出“咒诅你们的”。
+  - `sources/lexicon/canon-proper-names.tsv` + `kb/qa_gate.py` + `kb/pipeline.py`（**采纳外部评审“异写四分法”，摒弃粗放 `preferred ∪ variants`**）：
+    1. 为所有含 `variants_zh` 的条目显式标注四种关系类别之一：
+       - `ORTHOGRAPHIC`（确属同一所指的传统/旧和合本拼写异体，如 `Cyrus → 塞鲁士 / 古列`、`Reuben → 吕便 / 流便`、`Sea of Galilee → 加利利海 / 加利利的海`）：**允许在 `HARD_LOCK` 校验与补丁核验中自动放行**；
+       - `EDITION_BOUND`（依时代或底本切换，如 `Syria → 旧约亚兰 / 新约叙利亚`、`Salt Sea → 盐海 / 死海`）：**严禁无条件互换**，须保留时代/底本边界核对；
+       - `CONTEXT_SENSE`（语境或神学指称选择，如 `Anointed → 受膏者 / 受膏的人 / 基督`、`LORD → 耶和华 / 主`、`LORD of Armies / Lord of Hosts → 万军之耶和华 / 万军之主`）：统一标为 `CONTEXT_CHOICE`，附适用条件与反例，交语境与人工裁决；
+       - `NOT_EQUIVALENT`（同形异人/异地或双时代冲突，如 `Hebron` 人名/地名、`Arius` 4 世纪教父史亚流 vs 马加比书斯巴达王阿利乌）：严禁自动互换或强锁。
+- **`U2.2`（R14）历史旧稿结构化诊断与残缺日期识别**：
+  - 保持 Round 07 公共经文解析器对 Lori `119/125` 章纯规则对齐不退化，新增结构化旧稿对齐诊断（覆盖残缺日期 `-17-26` 预警、en-dash 标题、双偏移拆合段及 Lori 剩余 6 章 `63, 76, 90, 94, 126, 138` 病因归类）；绝不把译者推定出处伪装成显式原文引文。
+- **`U2.3`（R16, R17）双层语义核验协议与轻量命题账本（正式激活 `optional_logic_audit`）**：
+  - **Layer 1（确定性成对减误报 + 高危算子清单）**：
+    - `config/qa_patterns.toml` & `kb/qa_gate.py`：新增**英中成对校验**的否定意译例外（`not ... until` 配 `直到……才`、`none/nothing but` 配 `只有/唯有/除……外`、`fail to` 配 `未能`），修通 `P08`/`S08` 合意译法的同时继续拦截错译；
+    - `kb/triage.py`：识别高危逻辑算子（部分否定 `not every/not all`、必要条件 `only if`、嵌套引语否定、关系从句施受反转、对比定义 `distinguishes X from Y`、`objection assumes` 等），生成**结构化核查问题列表 `verification_questions`** 供终审与逻辑核验复用。
+  - **Layer 2（严格双盲结构化事实核验与轻量命题卡 `kb/semantic_audit.py`）**：
+    - 产品化 `research/meaning.py`：定义标准事实槽 Schema（`clause, predicate, speaker, agent, patient, polarity, scope_order, condition_direction, temporal_relation, modality, quantity_bindings, attribution`），每槽强制逐字绑定各自原文/译文 `span`；
+    - 严格物理双盲接入 Stage 4 `logic_audit`（Pass A 仅看英文抽源文事实卡；Pass B 仅看中文抽译文事实卡，绝不见英文与源卡；纯 Python 确定性差分）；
+    - **反幻觉与性价比约束**：① 无法判定或原文故意含糊处显式标 `unknown → 转人工审读`，**不把“两模型意见一致”当独立真值**；② 默认仅在高危段/含逻辑算子段启用，普通段仅做抽样校准漏检率，不默认全篇翻倍调用；③ 将检出的高危冲突沉淀为可复查的轻量**命题卡与语义错误谱系**。
 - **`U2.4`（R21, R29）四体裁专属术语资产与配置真落地**：
-  - 架构师亲自审定并新增首批核心 `sources/lexicon/theology-terms.tsv`（约 60–100 条核心教义与护教互斥术语，如 `justification/sanctification/propitiation/expiation/imputation/hypostasis/essence/grace/merit`）与 `sources/lexicon/sermon-terms.tsv`（约 40–60 条讲道高频呼告、修辞复沓与讲台惯用语），`build_knowledge.py` 纳入统一编译；
-  - 让 `config/profiles/*.toml` 中全部参数真正驱动运行时行为：`cuv_density` 写入动态风格控制提示、`allow_typo_fix=false`（古籍/神学）在补丁校验层禁止无底本依据的纠错、按体裁差异化配置 `length_ratio` 与 `qa_exempt_terms`。
+  - 编译架构师已起草并校验零冲突的 [theology-terms.tsv](../sources/lexicon/theology-terms.tsv)（68 条）与 [sermon-terms.tsv](../sources/lexicon/sermon-terms.tsv)（47 条）（项目主保留 `P1` 终审权，优先复核 `expiation/propitiation`、`imputation/infusion` 等高风险互斥词对），并统一纳入 `build_knowledge.py`；
+  - 消灭 `config/profiles/*.toml` 全部死字段（单参数差分单元测试全覆盖）：`allow_typo_fix=false` 在补丁层阻断无底本依据篡改、`length_ratio` 与 `qa_exempt_terms` 按体裁真实生效；**明确 `cuv_density`（`0.60/0.75/0.90`）仅为实验性语域提示参数，绝不作为可计量的质量分数或自动放行门槛**，真实语感最终由分维度盲评裁定。
 
 #### 验收标准与回滚
-- **硬验收**：`AI/AR/UR/DAN/JOB`、`Kim Clement`、`Elon Musk → Elon`、`Read Romans 5:1.`、`Mark the evangelist`、`May the LORD bless you.`、`Cyrus→古列`、`P08/S08` 双向正反例 100% 通过；Lori 对齐率显著提升且 `Lori 090` 准确暴露日期差异；40 组语义挑战在开启 `semantic_audit`（离线合成独立提取器回放）时高危逻辑错误可被定位，且忠实意译 0 误拦；4 个体裁 `lexicon_entry` 均非零且配置项 0 死字段。
+- **硬验收**：`AI/AR/UR/DAN/JOB`、`Kim Clement`、`Elon Musk → Elon`、`Read Romans 5:1.`、`Mark the evangelist`、`May the LORD bless you.`、异写四分法正反例（`Cyrus→古列` 放行，同时 `Syria` 跨时代 / `Anointed` / `LORD` / `Hebron` / `Arius` 不无条件混放）、`P08/S08` 双向正反例 100% 通过；Lori 剩余 6 章准确归因且 `Lori 090` 暴露残缺日期；40 组 + 未见语义挑战中 Pass B 请求体 0 英文泄漏、错译可定位且合意译法 0 误拦；4 个体裁词表均有效且配置 0 死字段；家族级留出集索引已冻结。
 
 ---
 
-### Phase 3（Round 09）：`quotes_fts` 补查、路由解耦与上下文瘦身（Track C）
+### Phase 3（Round 09）：`quotes_fts` 见证差异卡、路由解耦、提示瘦身与可撤销判例记忆（Track C）
 
 #### 任务分解
-- **`U3.1`（R12, R13, R30）激活 `quotes_fts` 高精度补查 + 多底本公平合并**：
-  - 在 `kb/intertext.py` 中启用 `scripture-canon.sqlite3` 既有的 `quotes_fts`：
-    1. **短引精确通道（解决 R13）**：对引号内短句或 2–4 实词短段，在 `quotes_fts` 执行归一化短语精确匹配，仅当命中底本唯一或极低频（DF ≤ 2）且覆盖率达标时作为高置信引文/短引提示输出；
-    2. **整句长串补查通道（解决 R12，不回耦旧库）**：当主 BM25+SW 通道无结果时，在 `quotes_fts` 执行 6–8 词连续归一化短语滑窗补查；新增 100 条非经文普通散文 + 反写经文负例回归集，要求误借率 ≤ 1%。
-  - **多底本与展示透明（解决 R30）**：BM25 按 `edition` 分别检索后按 `(code, ch, first)` 合并排序，防止未来接入 `engkjv` 后双版本挤占前 24 名额；显式引经超过 3 处时在简报输出 `omitted_refs_count`；TSK 输出与可借译引文分栏展示。
-  - *(可选，需项目主批准)* 为 `maintenance/import_kjv.py` 增加对本机 `D:\private\book\ebook\bible\kjv.gz`（AV 930105 格式）的 SHA-256 锁定解析器并重建含双英文底本的 `scripture-canon.sqlite3`。
+- **`U3.1`（R12, R13, R30）激活 `quotes_fts` 高精度补查 + 轻量经文/异版差异卡**：
+  - 在 `kb/intertext.py` 中启用 `scripture-canon.sqlite3` 既有的 `quotes_fts`（严守 **8 词步长 1 唯一归一化短语 + 2–7 词唯一整节完全相等**；1,560 节 KJV→WEB 原型实测首位同节率 **59.36% → 68.46%** 且 40 组负例 0 误借；另备 ≥100 条普通散文与反写经文负例回归）；
+  - **多底本公平合并与轻量“见证差异卡（Difference Card）”**：BM25 按 `edition` 分别检索合并，超 3 处显式引经输出 `omitted_refs_count`，TSK 与可借引文分栏；当原文引文 / AMPC / NKJV / WEB / KJV / 和合本存在措辞或范围出入时，输出结构化**差异卡**（显式标出作者/异版独有修饰与和合本独有词，严禁拿和合本整节覆盖作者原句）；
+  - *(已获 D2=A 授权，隔离副本起步)* 为 `maintenance/import_kjv.py` 增加对本机 `D:\private\book\ebook\bible\kjv.gz`（AV 930105 格式）的 SHA-256 锁定适配器，先构建外部独立三底本副本对照验证（并登记 `R37` 资源权属清单）。
 - **`U3.2`（R18, R19, R20）风险与长度解耦、请求分批与提示瘦身**：
-  - **路由解耦与务实古籍策略（R18）**：重构 `kb/triage.py`，将纯词长信号（`words >= 85`）与语义复杂度解耦；双方经 `build_packet` 在 16 个古籍单元（36 片 450 词）上的精确复算完全一致：**去掉纯长度 `+2` 后，阈 2 仍为 31/36 片（96.78% 词量），阈 3 仍为 29/36 片（94.22% 词量）**。因此不人为阉割古籍风险标准，默认 `quality_first`；若探索古籍节费，再评测 150–200 词小节群切片（先看语义错与上下文损失，再看成本），异构节费主力先在先知话语（DYDI HIGH 仅 18.05%）与讲道上实证。
-  - **请求级分批（R19）**：`kb/pipeline.py` 支持按单批最大输入字符/估算 Token 与最大输出 Token 自动切分阶段批次（每批独立 `batch_id` 与 `request_id`，单批落库断点续跑）。
-  - **提示瘦身（R20 · 两级规范）**：
-    1. **Tier 1（默认启用 · 模型端严格无损压缩）**：`kb/packet.py` 消除批内重复 `read_only_context` + 批内去重共享 `glossary`（完整保留全部 9 项语义字段 `fragment/preferred_zh/variants_zh/refs/sources/note/boundary/book_usage/alternative_senses`，仅删内部坐标/权重字段），双方独立复算在 `lori-133` 上实省 **50.2%–52.2%**（33,188 → ~15.9k–16.5k 字符），附严格回解断言；
-    2. **Tier 2（可选实验 · 紧凑字段投影）**：进一步省略 `sources/refs` 等字段压至 ~12.3k 字符（-63%），仅在配对 A/B 盲测证明不损译质后启用；
-    3. `pipeline` / `packet` 增加分组件字符/估算词元账单，496 篇全阶段复算同报总量比、中位、P95、单批峰值（≤5x 为待验证目标）。
-- **`U3.3`（R32 + R36）只读同书记忆与跨章连续性读取**：
-  - 以 `U4.3` 的精确双键契约为前置；`packet.build_packet` 新增默认关闭的可选 `--tm-db` 只读同书记忆参考，以及跨章连续性表（说话人、人物别名、定义、称谓、版本与未决线索的只读继承、纠错与撤回），未审与冲突条目不得自动进入提示。
-- **资源权属清单（R37）**：在 `U3.1 / U5.3` 配套建立外部经文底本、术语与工具的来源、用途、许可版本、再分发与撤回追踪清单。
+  - **路由解耦与务实古籍策略（R18）**：将纯词长信号（`words >= 85`）与语义复杂度解耦；实测古籍 450 词分片去纯长度 `+2` 后仍有 **96.78% 词量属高危**，默认古籍“质量优先”，异构节费主力先在先知话语（DYDI HIGH 仅 18.05%）与讲道集实证，古籍另探 150–200 词小节群切片；
+  - **请求级分批断点（R19）**：`kb/pipeline.py` 按单批最大输入/输出估算自动切分批次，每批独立 `batch_id` 与 `request_id`，单批落库断点续跑；
+  - **提示瘦身（R20 · 两级规范）**：Tier 1（默认启用、模型端严格无损，完整保留全部 9 项语义字段仅删重复邻段上下文与内部坐标，实测 `lori-133` 压缩 **50.2%–52.2%**）；Tier 2 仅作盲测后可选实验。
+- **`U3.3`（R32 + R36 + 吸纳 `vNext` 核心机制与最小判例法）可撤销、防错借的四档灰度双语记忆与跨章连续性**：
+  - 在仓库外独立维护 `memory.sqlite3`（只读快照发布 + 追加式 `review_event` 与即时 `revocation_event` 拒用遮罩 + `evidence_use` 影响反查，不提交含私人正文的运行库到公共 Git）；
+  - **四档灰度开关**：`off`（完全沿用旧行为）→ `shadow`（只记命中不进提示，先测误借率）→ `review`（仅给终审审校看）→ `draft`（实证 0 严重错借且有净收益后才给初译看）；
+  - **三道准入与借用前 5 维冲突拦截（`transfer_check`）**：核验来源/版本/授权与 1:1 / 1:N 对齐可信度；借用前检查**说话人、施受关系、情态、否定辖域、条件/数量/时间、引文身份**，任一冲突禁整句复用，最多返回 `phrase_only` 并明示 `blocked` 理由；无安全证据返回 `no_hit`（绝不硬凑名额）；
+  - **最小判例法与授权粒度隔离**：单次改词默认仅本处生效（绝不把改一词扩大成整段范文）；跨篇/跨书复用必须同时附**至少 1 条正例 + 1 条反例与适用边界**，冲突时不按频率默选；同步承载 `R36` 跨章连续性（仅继承上一章已裁决的说话人/人物别名/称谓/未决线索，支持即时撤回与反查）；
+  - **资源权属清单（R37）**：建立外部经文底本、术语与工具的来源、用途、许可版本、再分发与撤回追踪清单。
 
 #### 验收标准与回滚
-- **硬验收**：在 1,560 节 KJV→WEB 双批复核中，纯 v2 `quotes_fts` 补查方案将首位同节率从 59.36% 提升至 ≥ 68.0%（架构师原型实测 **1,068/1,560 = 68.46%**，超越旧库回退方案 +5.13pp 且 40 组负例 0 误借），并在 ≥100 条普通散文与反写经文负例集上误借率 ≤ 1%；《马加比一书》分批发送峰值显著下降且支持断批续跑；496 篇回放平均提示/原文字符比从 13.41x 压降至 ≤ 5.0x（硬锁与互文证据零丢失）；古籍 16 单元在 150–200 词小节群切片下准确分离简单叙事与高危句段。
+- **硬验收**：1,560+734 节 `quotes_fts` 首位同节率 ≥ 68.0% 且 ≥100 条负例误借率 ≤ 1%；《马加比一书》分批断点可续跑；496 篇回放提示压缩显著且 9 字段零丢失；在 **30–50 条错借与异写边界基准集（实验一）** 上，外部记忆满足 `vNext` 12 条二进制门禁（`off` 零漂移、冲突禁整句借用、撤回即时屏蔽旧快照、1:N 错对齐拒晋升、`no_hit` 静默、零跨作者/转载泄漏）。
 
 ---
 
-### Phase 4（Round 10）：盲评防污染、飞轮闭环与记忆精化（Track D）
+### Phase 4（Round 10）：两阶段防污染盲评、主动学习飞轮与记忆双键（Track D）
 
 #### 任务分解
 - **`U4.1`（R10, R11, R28, R34）科学盲评与解耦重构**：
-  - `kb/packet.py` 新增 `exclude_source_hashes` / `exclude_exemplar_ids` 参数，杜绝评测样本命中自身范例；
+  - `kb/packet.py` 新增 `exclude_source_hashes` / `exclude_exemplar_ids` 参数，联动 Phase 2 冻结的家族级留出集彻底杜绝自检泄漏；
   - `eval/benchmark.py`：
-    1. 拒绝重复原文哈希（及可选近似重刊预警）；
-    2. 拆分为**两阶段独立封存评审**：`blind --phase chinese`（仅发中文，锁存盲读排序与朗读注记）→ `blind --phase bilingual`（追加原文、必要底本与可选去标识共同初稿，记录 cESA 级错误跨度、MQM 严重度与净改善；无共同初稿时 `net_improvement` 固定为 `null`/不适用）；
-    3. 统计口径彻底纠偏：未对齐篇单列且升格率严格按共同对齐段计算（≤100%）；主表必报**逐系统直对基线**胜平负与净胜；`semantic_guard` 按体裁分别把关（不允许神学多错用他体裁抵消），未对齐或未裁决 critical 不可入前沿；
-    4. **估算表与实账表物理分离**：实账日志强制校验绑定 `job_id + sample_id + source_sha256 + billing_status`，禁止无标识单日志重复充当五题实账；
-    5. 清理私有耦合（公开 `qa_gate.extract_body`、`pipeline.estimate_tokens`），记录规则版本快照，并将测试按四层（契约 / 档案回放 / 本地回环 / 实盘冒烟）分类标记。
-- **`U4.2`（R23, R31）飞轮冲突图、多源采集与审阅审计**：
+    1. 拒绝重复原文哈希与近重复重刊（`family_id` 整组留出）；
+    2. 拆分为**cESA 两阶段独立封存评审**：`blind --phase chinese`（纯中文盲读，分别评分自然度与**朗读可理解度**）→ `blind --phase bilingual`（对照原文、差异卡与可选去标识共同初稿，记录错误跨度、MQM 严重度、错借率、净修复与**人工修订分钟数/千英文词**）；
+    3. 统计口径彻底纠偏：未对齐篇单列；主表必报**逐系统直对旗舰基线**胜平负与净胜；`semantic_guard` 按体裁分别把关（严重错译不可被文采分或他体裁抵消）；
+    4. **估算表与实账表物理分离**：实账日志强制绑定 `job_id + sample_id + source_sha256 + evidence_snapshot_id + billing_status`；
+    5. 清理私有耦合（公开 `qa_gate.extract_body`、`pipeline.estimate_tokens`），将测试按四层（契约 / 档案回放 / 本地回环 / 实盘冒烟）分类标记。
+- **`U4.2`（R23, R31 + 吸纳主动学习与负反馈）飞轮冲突图、负反馈沉淀与主动学习审核队列**：
   - `kb/flywheel.py`：
-    1. `check_impact` 扫描既有 `editorial_decisions` 与**同批候选两两作用域交集**，检出 `lantern` 互译冲突并置 `BLOCKED_CONFLICT`；
-    2. 新增采集源：支持采集 `HIGH` 独立精译与 `reopen/resolve` 人工修订形成的 `(raw_en, before_zh, after_zh)` 经验；
-    3. 频次统计按 `(book_id, source_family)` 去重，标注独立作品数；
-    4. 审批对象升级支持审计元数据（`reviewer, reviewed_at, candidate_sha256, rollback_tag`）；晋升前回放 40 组最小语义对照集确保零退化。
+    1. `check_impact` 扫描既有 `editorial_decisions` 与**同批候选两两作用域交集**，检出互译冲突并置 `BLOCKED_CONFLICT`，构建最小判例关系（`supports / contradicts / narrows_scope / supersedes`）；
+    2. 新增采集源：支持采集 `HIGH` 独立精译、`reopen/resolve` 人工修订，以及**显式记录“无须改动（no_change_needed）”负反馈**（防止飞轮系统性奖励过度改字的模型）；
+    3. 新增**主动学习人工审核优先队列**：按 `预计严重错误损失 × 不确定度 × 跨篇影响面` 对待审项排序，把稀缺人工精力聚焦在最关键的 5% 争议句；
+    4. 频次统计按 `(book_id, source_family)` 去重，审批对象携带审计元数据（`reviewer, reviewed_at, scope, candidate_sha256, rollback_tag`），晋升前回放语义对照集确保零退化。
 - **`U4.3`（R24）翻译记忆双键精化**：
   - `kb/cat_exchange.py`：精确存储键改为 `sha256(profile_id \0 book_id \0 exact_ws_en)`（**保留大小写与书目，彻底保护 `LORD` vs `lord`**）；同时维护折叠大小写的 `recall_hash` 索引用于召回，导入遇同键异译时写入独立 `conflicts` 清单而非静默吞并。
 
 ---
 
-### Phase 5（Owner-Authorized Track）：真实实证、可选工具与出版往返（Track E）
+### Phase 5（Owner-Authorized Track）：真实实证、可选侧车与出版往返（Track E）
 
-> **本阶段全部涉及真实 Git 操作、外部软件安装或付费 API，均须项目主逐项书面授权后再执行。**
+> **本阶段全部涉及外部软件安装或付费 API，均须项目主逐项书面授权后再执行。**
 
-1. **`U5.1`（R25）版本治理与干净克隆验证**：清理残留 `__pycache__`，制定 `.gitignore`，在受控分支提交 v2.5 完整代码与可重现构建清单，在 D 盘干净目录演练一键克隆 + `validate_v2`。
+1. **`U5.1`（R25 · G0 基线已提前完成）干净克隆与跨平台 CI 固化**：已完成 `.gitignore`、`.gitattributes`（LF 锁定）、`kb.scratch_dir()` 与 `.resolve().as_uri()`（`45c24db`，243/243 通过）；后续纳入 Windows + Linux（Python 3.11 / 3.12）双平台离线回归核对。
 2. **`U5.2`（R26）本地 ONNX QE 实证校准**：在独立虚拟环境安装 `tokenizers` 并加载 `multilingual-e5-small` ONNX 权重，在四体裁正例/错段/语义错样本上绘制分布与 ROC 曲线，按体裁确定真实可用阈值。
-3. **`U5.3`（R27）跨软件出版往返验收**：用真实 **OmegaT** 试导 TBX（测试 `<martif>` 与 TBX 2019 `<tbx>` 兼容性）与 TMX 1.4b；在 1 个小型古籍 EPUB 样本上用 **Okapi Framework + EPUBCheck** 演练保留脚注/交叉引用/样式的骨架抽取与无损回写。
-4. **`U5.4`（核心实证盲测）5 篇预试 → 40 篇四条件双评者盲评**：
-   - 先做 5 篇跨体裁预试（验证匿名化、实账核对、两评者口径），再推进每体裁 10 篇（共 40 篇、按作者/作品簇隔离留出）的 A（旗舰直译）/ B（旗舰+v1）/ C（旗舰+v2）/ D（v2 异构）对照盲评；
-   - 依据真实每千词总成本（含旗舰输入/缓存读写/失败重跑/人工审核分钟）与重大语义错误率，做最终架构定型与推广决策。
+3. **`U5.3`（R27）跨软件出版往返验收**：用真实 **OmegaT** 试导 TBX/TMX；在 1 个小型古籍 EPUB 样本上用 **Okapi Framework + EPUBCheck** 演练保留脚注/交叉引用/样式的骨架抽取与无损回写。
+4. **`U5.4`（核心实证盲测 · 破除路线教条）5 篇预试 → 40 篇分阶段双评者盲评**：
+   - 先固定模型/路由测记忆注入时机（**无记忆 vs 审校可见 `review` vs 主译可见 `draft`**），再同源、同预算对比 **A（旗舰直译）/ B（旗舰+v1）/ C（旗舰+v2.5 证据包）/ D（v2.5 异构路由）**，避免多变量混杂无法归因；
+   - **以“忠实度 / 自然度 / 朗读可理解度 + 重大语义错与误借单列 + 含重试与人工修订分钟数的每千英文词实际总成本”作为唯一裁判**：哪个体裁异构路由净赢就用异构（预期先知话语/讲道集），哪个体裁旗舰直译+证据包更稳且总人工代价更低就大方用旗舰直译（预期高密度古籍/神学），绝不为了维护“小模型更省钱”的教条牺牲质量。
+
+> **现阶段坚决不做（防过度工程红线）**：① 不一次性重构出 20+ 张复杂大表或拆微服务；② 在未证实召回率（而非误借率）是主要瓶颈前，不引入向量库与 `t5memory`；③ 不把 Docling / CollateX / Bertalign / COMET 等重型工具塞进核心包；④ 在拥有数百篇干净双审语料并证实少样本检索触顶前，不做模型微调/蒸馏；⑤ 不开发多人 Web 审校平台。
 
 ---
 
 ## 四、46 个开源与研究候选资源逐项筛选表
 
-对 [开源与研究选型.csv](round-06-evidence/开源与研究选型.csv) 的 **全部 46 项** 逐一给出架构师筛选结论（`第一批先试` / `按需外挂` / `仅借思想` / `暂缓` / `不采用`），严守核心纯标准库边界：
+对 [开源与研究选型.csv](deliveries/round-06-evidence/开源与研究选型.csv) 的 **全部 46 项** 逐一给出架构师筛选结论（`第一批先试` / `按需外挂` / `仅借思想` / `暂缓` / `不采用`），严守核心纯标准库边界：
 
 | # | 方向 | 项目或资源 | 架构师结论 | 理由、许可提示与部署代价 | 对应阶段 |
 | :-: | --- | --- | :-: | --- | :-: |
