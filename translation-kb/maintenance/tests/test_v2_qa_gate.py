@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from kb import ROOT
+from kb import ROOT, scratch_dir
 from kb.qa_gate import run_gate
 
 
@@ -84,7 +84,7 @@ class GateTests(unittest.TestCase):
             self.assertNotIn("NEGATION_DROPPED", codes("come to nothing", phrase))
 
     def temp(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(prefix="test_gate_", dir=parent)
         self.addCleanup(tmp.cleanup)

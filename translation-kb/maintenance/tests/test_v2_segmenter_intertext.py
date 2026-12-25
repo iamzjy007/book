@@ -9,7 +9,7 @@ import unittest
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
-from kb import ROOT, pipeline
+from kb import ROOT, pipeline, scratch_dir
 from kb.intertext import analyze_document, analyze_segment
 from kb.lexicon import scan_text
 from kb.morphology import normalize_text
@@ -114,7 +114,7 @@ class SegmentTests(unittest.TestCase):
         prompt = render_high_rewrite_prompt(packet, [2])
         row, = json.loads(prompt[len(packet["system_prefix"]):])["segments"]
         self.assertEqual((row["parent_seg_no"], row["sub_index"]), (1, 2))
-        scratch = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        scratch = scratch_dir()
         scratch.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=scratch, prefix="test_fragments_") as tmp:
             db = Path(tmp) / "job.sqlite3"
@@ -133,7 +133,7 @@ class SegmentTests(unittest.TestCase):
     def test_two_parents_with_plain_paragraph_and_normal_export(self):
         source = "Mark came. John came.\n\nHe spoke.\n\nPaul came. Peter came."
         translations = ["马可来了。", "约翰来了。", "他说话了。", "保罗来了。", "彼得来了。"]
-        scratch = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        scratch = scratch_dir()
         scratch.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=scratch, prefix="test_fragments_") as tmp:
             path = Path(tmp) / "simple.sqlite3"
@@ -282,7 +282,7 @@ class IntertextTests(unittest.TestCase):
             analyze_document(parts + parts)
 
     def test_dual_english_retrieval_with_synthetic_kjv(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix="test_intertext_", dir=parent) as temp:
             path = Path(temp) / "三版.db"

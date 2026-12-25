@@ -17,14 +17,14 @@ import re
 import sqlite3
 from tempfile import NamedTemporaryFile
 
-from kb import DB, ROOT, SOURCES
+from kb import DB, ROOT, SOURCES, scratch_dir
 from kb.wordstudy import STOP, WEAK_CLUES
 
 
 LEXICON = ROOT / "sources" / "lexicon"
-REVIEW = Path(r"D:\AntigravityTemp\translation-kb-v2\canon_names_review_candidates.tsv")
+REVIEW = scratch_dir() / "canon_names_review_candidates.tsv"
 INPUTS = {
-    "legacy": (SOURCES / "scripture-terms.txt", "0c34ced7dcc9af9388f43876224d473dbc667806793b441d8e453162aba05801"),
+    "legacy": (SOURCES / "scripture-terms.txt", "6a91e35b3949a0fffc0e89c15ef0f8a3f15110cfc48afd8c814f531f2b67d90b"),
     "apocrypha": (ROOT.parent / "bible/translation/glossary.json",
                    "e495f7b09ab7969d2aa8c5873702ac0b7a4755d333bedfb96149d9359333bf6d"),
     "history-patristics": (ROOT.parent / "bible/translation/history-patristics/glossary.json",

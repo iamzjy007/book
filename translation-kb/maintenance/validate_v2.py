@@ -10,7 +10,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from kb import DB, ROOT, config
+from kb import DB, ROOT, config, scratch_dir
 from kb.canon import CANON_DB
 from kb.morphology import normalize_text
 from . import build_knowledge
@@ -20,7 +20,7 @@ from .migrate_v1_to_v2 import LEGACY_SHA, digest
 PROFILES = {"prophetic", "ancient_lit", "sermon", "theology"}
 GUIDES = ROOT / "sources" / "guides"
 TESTS = Path(__file__).with_name("tests")
-SCRATCH = Path(r"D:\AntigravityTemp\translation-kb-v2")
+SCRATCH = scratch_dir()
 CREDENTIAL = re.compile(
     r"(?i)\b(?:authorization\s*:\s*(?:bearer|basic)\s+\S+|"
     r"(?:api[_-]?key|x-api-key|x-goog-api-key|access[_-]?token|client[_-]?secret)\s*[:=]\s*\S+|"

@@ -63,7 +63,7 @@ def _backup(path, db):
     backup = path.with_name(f"{path.name}.pre-v{_VERSION}-{uuid4().hex}.bak")
     with backup.open("xb"):
         pass
-    with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as source, \
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True)) as source, \
             closing(sqlite3.connect(backup)) as copy:
         source.backup(copy)
         if copy.execute("PRAGMA quick_check").fetchone() != ("ok",) or _balances(copy) != before:

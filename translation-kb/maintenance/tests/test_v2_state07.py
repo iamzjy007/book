@@ -11,7 +11,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from kb import cat_exchange, config, flywheel, pipeline as p, transport
+from kb import cat_exchange, config, flywheel, pipeline as p, transport, scratch_dir
 from maintenance.tests import test_v2_transport_live_loopback as local
 
 
@@ -21,7 +21,7 @@ def reply(*values):
 
 class StateTests(unittest.TestCase):
     def setUp(self):
-        self.root = Path(self.enterContext(TemporaryDirectory(dir=r"D:\AntigravityTemp\translation-kb-v2",
+        self.root = Path(self.enterContext(TemporaryDirectory(dir=scratch_dir(),
                                                                prefix="test_state07_")))
         self.job = self.root / "稿.db"
         self.bill = self.root / "账.db"

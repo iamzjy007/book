@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from kb import ROOT
+from kb import ROOT, scratch_dir
 from kb.book_usage import BOOKS
 from kb.qa_gate import run_gate
 from kb.segmenter import (attribution_kind, parse_references, segment_document,
@@ -86,7 +86,7 @@ class Scripture07(unittest.TestCase):
             self.assertTrue(copied(phrase, phrase, profile="prophetic"))
 
     def test_strict_structure(self):
-        with TemporaryDirectory(dir=r"D:\AntigravityTemp\translation-kb-v2", prefix="test_structure07_") as tmp:
+        with TemporaryDirectory(dir=scratch_dir(), prefix="test_structure07_") as tmp:
             source, target = Path(tmp)/"en.txt", Path(tmp)/"zh.txt"
             source.write_text("# Message\n\nJesus wept.\n\nJohn 11:35 WEB", encoding="utf-8")
             good = "# 信息\n\n耶稣哭了。\n\n约翰福音11:35（原文引 WEB；中文采用和合本）"

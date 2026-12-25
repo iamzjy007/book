@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from kb import ROOT, pipeline as flow
+from kb import ROOT, pipeline as flow, scratch_dir
 from kb.config import CONFIG, load_models, load_routing
 from kb.ledger import Ledger, BudgetExceededError
 
@@ -32,7 +32,7 @@ def bill(reply, tokens):
 
 class PipelineTests(unittest.TestCase):
     def setUp(self):
-        root = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        root = scratch_dir()
         root.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=root, prefix="test_pipeline_")
         self.addCleanup(tmp.cleanup)

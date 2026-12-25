@@ -6,12 +6,12 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from kb import ROOT, pipeline
+from kb import ROOT, pipeline, scratch_dir
 
 
 class WebContract(unittest.TestCase):
     def setUp(self):
-        base = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        base = scratch_dir()
         base.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=base, prefix="test_web07_")
         self.addCleanup(tmp.cleanup)

@@ -96,7 +96,7 @@ def _upgrade(db, path):
         raise ValueError("旧作业库校验失败")
     backup = path.with_name(f"{path.name}.v0-{uuid.uuid4().hex}.bak")
     backup.touch(exist_ok=False)
-    with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as src, closing(
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True)) as src, closing(
             sqlite3.connect(backup)) as dest:
         src.backup(dest)
         if dest.execute("PRAGMA quick_check").fetchone()[0] != "ok":
@@ -113,7 +113,7 @@ def _install(db):
 @contextmanager
 def _open(path, write=False, *, create=False):
     path = _external(path)
-    uri = path.as_uri() + ("?mode=rw" if write else "?mode=ro")
+    uri = Path(path).resolve().as_uri() + ("?mode=rw" if write else "?mode=ro")
     with closing(sqlite3.connect(uri, uri=True, timeout=30)) as db, db:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
@@ -791,7 +791,7 @@ def _dispatch(job_db, stage, models_cfg, routing_cfg, ledger_db, dry_run, mock_f
         # An uncertain send must remain blocked even if the caller later switches ledgers.
         state = "failed"
         if ticket is not None:
-            with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as charged:
+            with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True)) as charged:
                 row = charged.execute("SELECT status FROM usage WHERE id=?", (ticket,)).fetchone()
                 if not row or row[0] == "reserved":
                     state = "reserved"

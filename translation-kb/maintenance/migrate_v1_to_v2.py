@@ -28,7 +28,7 @@ from scripture import ALLUSIONS
 
 V2 = ROOT / "sources"
 LEGACY_SHA = "69a143aa7bc952286ddce635cbfe2f5dc9629370c2948a79ee319f95b890a44b"
-RULES_SHA = "b97ad4605bf41be36ae789ba4143d694f1ff6dbef311e76bb5fb5fc0d19a43d0"
+RULES_SHA = "85746fa4bb74b0e44ce7a44ed7de4826cbdf4be34a02801e266c69bf9d892bf2"
 IDIOMS = "lexicon/bible-idioms.tsv"
 DECISIONS = "decisions/editorial-decisions.tsv"
 SAMPLES = "decisions/reviewed-exemplars.tsv"

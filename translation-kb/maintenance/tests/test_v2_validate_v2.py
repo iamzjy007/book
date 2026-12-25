@@ -97,3 +97,21 @@ class ValidationTests(unittest.TestCase):
         cases = unittest.TestSuite([unittest.FunctionTestCase(lambda: self.assertEqual(2 + 2, 4))])
         result = health._suite_result(cases)
         self.assertEqual((result["ok"], result["ran"], result["skipped"]), (True, 1, 0))
+
+    def test_cross_platform_scratch_lf_and_relative_uris(self):
+        import os
+        from kb import ROOT, SOURCES, canon, lexicon, scratch_dir
+
+        self.assertTrue(scratch_dir().is_absolute())
+        for name in ("rules.sql", "scripture-terms.txt"):
+            self.assertNotIn(b"\r\n", (SOURCES / name).read_bytes(), name)
+        old_cwd = Path.cwd()
+        try:
+            os.chdir(ROOT)
+            with canon.connect(Path("data/scripture-canon.sqlite3")) as db:
+                self.assertEqual(db.execute("SELECT 1").fetchone()[0], 1)
+            hits = lexicon.scan_text("Goshen", canon_db=Path("data/scripture-canon.sqlite3"),
+                                     kb_db=Path("data/knowledge-rules.sqlite3"))
+            self.assertTrue(hits["hard_locks"])
+        finally:
+            os.chdir(old_cwd)

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from kb import DB, ROOT
+from kb import DB, ROOT, scratch_dir
 import lookup
 import model_worker
 import revision
@@ -49,7 +49,7 @@ class CitationTests(unittest.TestCase):
 
 class WorkerTests(unittest.TestCase):
     def setUp(self):
-        root = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        root = scratch_dir()
         root.mkdir(parents=True, exist_ok=True)
         temp = TemporaryDirectory(dir=root, prefix="test_compat_")
         self.addCleanup(temp.cleanup)

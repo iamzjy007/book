@@ -117,7 +117,7 @@ def _evidence(entry, local, adjacent):
 
 
 def _read(path):
-    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
     db.execute("BEGIN")
     return db

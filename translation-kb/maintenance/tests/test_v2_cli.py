@@ -6,12 +6,12 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from kb import ROOT
+from kb import ROOT, scratch_dir
 
 
 class CLITests(unittest.TestCase):
     def setUp(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=parent, prefix="test_cli_")
         self.addCleanup(tmp.cleanup)

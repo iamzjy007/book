@@ -8,12 +8,12 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 import cli
-from kb import ROOT, optional_qe as qe, pipeline, qa_gate
+from kb import ROOT, optional_qe as qe, pipeline, qa_gate, scratch_dir
 
 
 class QETests(unittest.TestCase):
     def setUp(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=parent, prefix="test_qe_")
         self.addCleanup(tmp.cleanup)

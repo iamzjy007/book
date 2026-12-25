@@ -6,6 +6,8 @@ import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
+from kb import scratch_dir
+
 from kb.config import CONFIG, load_models
 from kb.ledger import Ledger, billing_summary
 from kb.providers import mask_literals, restore_literals, stage_payload
@@ -13,7 +15,7 @@ from kb.providers import mask_literals, restore_literals, stage_payload
 
 class BillingTests(unittest.TestCase):
     def setUp(self):
-        root = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        root = scratch_dir()
         root.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=root, prefix="test_billing07_")
         self.addCleanup(tmp.cleanup)

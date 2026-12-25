@@ -3,12 +3,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from kb import scratch_dir
+
 from kb.config import CONFIG, list_profiles, load_models, load_profile, load_routing
 
 
 class ConfigTests(unittest.TestCase):
     def setUp(self):
-        root = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        root = scratch_dir()
         root.mkdir(parents=True, exist_ok=True)
         temp = TemporaryDirectory(dir=root, prefix="test_config_")
         self.addCleanup(temp.cleanup)

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from kb import DB
+from kb import DB, scratch_dir
 from kb.morphology import normalize_text
 from maintenance.import_kjv import import_kjv
 
@@ -18,7 +18,7 @@ def pins(*files):
 
 class TestKJVImport(unittest.TestCase):
     def setUp(self):
-        root = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        root = scratch_dir()
         root.mkdir(parents=True, exist_ok=True)
         temp = TemporaryDirectory(dir=root, prefix="test_kjv_")
         self.addCleanup(temp.cleanup)

@@ -15,11 +15,11 @@ import re
 import sqlite3
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
-from . import ROOT, echo_guard, pipeline
+from . import ROOT, echo_guard, pipeline, scratch_dir
 from .canon import CANON_DB
 from maintenance import build_knowledge as build
 
-SCRATCH = Path(r"D:\AntigravityTemp\translation-kb-v2")
+SCRATCH = scratch_dir()
 DESTINATIONS = {"decision": build.DECISIONS, "exemplar": build.SAMPLES}
 STATES = ("READY_FOR_REVIEW", "CONFLICT_REVIEW", "BLOCKED_REGRESSION")
 

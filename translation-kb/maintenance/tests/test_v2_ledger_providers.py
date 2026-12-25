@@ -8,6 +8,8 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
+
+from kb import scratch_dir
 from unittest.mock import patch
 
 from kb.config import CONFIG, load_models
@@ -59,7 +61,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(Ledger(self.path, 100).remaining_budget_microyuan(), 79)
 
     def setUp(self):
-        root = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        root = scratch_dir()
         root.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(prefix="test_ledger_", dir=root)
         self.addCleanup(tmp.cleanup)

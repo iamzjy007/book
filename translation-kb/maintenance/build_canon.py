@@ -23,7 +23,7 @@ import re
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from kb import DB, ROOT
+from kb import DB, ROOT, scratch_dir
 from kb.canon import CANON_DB, normalize_anchor
 from kb.morphology import normalize_text
 from kb.term_store import split_ref
@@ -31,7 +31,7 @@ from kb.wordstudy import NEW, PAUL, WISDOM
 from maintenance.import_kjv import _chapter_limits, import_kjv
 from research.beads import BOOKS as TSK_BOOKS
 
-SCRATCH = Path(r"D:\AntigravityTemp\translation-kb-v2")
+SCRATCH = scratch_dir()
 TSK = ROOT / "research" / "tsk-kjv.tsv.gz"
 NAMES = ROOT / "sources" / "lexicon" / "canon-proper-names.tsv"
 LEGACY_SHA = "69a143aa7bc952286ddce635cbfe2f5dc9629370c2948a79ee319f95b890a44b"
@@ -211,13 +211,13 @@ def _insert_names(db, data):
 
 
 def _compile(path, names, tsk, kjv):
-    with closing(sqlite3.connect(path.as_uri(), uri=True)) as db, db:
+    with closing(sqlite3.connect(Path(path).resolve().as_uri(), uri=True)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA temp_store=MEMORY")
         db.execute("ATTACH DATABASE ? AS legacy", (DB.as_uri() + "?mode=ro",))
         aliases = ["legacy"]
         if kjv:
-            db.execute("ATTACH DATABASE ? AS kjv", (kjv.as_uri() + "?mode=ro",))
+            db.execute("ATTACH DATABASE ? AS kjv", (Path(kjv).resolve().as_uri() + "?mode=ro",))
             aliases.append("kjv")
         db.execute("BEGIN IMMEDIATE")
         db.execute(f"PRAGMA application_id={APP_ID}")

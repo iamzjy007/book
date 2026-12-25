@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
-from kb import DB, ROOT, pipeline
+from kb import DB, ROOT, pipeline, scratch_dir
 from kb.canon import CANON_DB, connect
 from kb.cat_exchange import KNOWLEDGE, LANG, export_tbx, export_tmx, import_tmx
 from maintenance.build_knowledge import build
@@ -25,7 +25,7 @@ def unit(en, zh, props=""):
 
 class ExchangeTests(unittest.TestCase):
     def setUp(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         temp = TemporaryDirectory(dir=parent, prefix="test_cat_")
         self.addCleanup(temp.cleanup)

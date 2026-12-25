@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from eval import benchmark
-from kb import ROOT, pipeline
+from kb import ROOT, pipeline, scratch_dir
 
 
 def judgement(rank, serious=0, good=0, bad=0):
@@ -18,7 +18,7 @@ def judgement(rank, serious=0, good=0, bad=0):
 
 class BenchmarkTests(unittest.TestCase):
     def setUp(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=parent, prefix="test_blind_")
         self.addCleanup(tmp.cleanup)

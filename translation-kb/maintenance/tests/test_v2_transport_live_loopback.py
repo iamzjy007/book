@@ -13,7 +13,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from kb import ROOT, pipeline
+from kb import ROOT, pipeline, scratch_dir
 from kb.ledger import Ledger, BudgetExceededError, ModelBlockedError
 from kb.transport import TransportError, send_stage
 
@@ -69,7 +69,7 @@ class LiveTests(unittest.TestCase):
         cls.addClassCleanup(cls.server.shutdown)
 
     def setUp(self):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=parent, prefix="test_live_")
         self.addCleanup(tmp.cleanup)

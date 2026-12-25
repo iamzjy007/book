@@ -10,7 +10,7 @@ import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
 
-from kb import DB, ROOT
+from kb import DB, ROOT, scratch_dir
 from kb.term_store import all_terms
 from maintenance.build_knowledge import ANCIENT, SEEDS, build, check, normalized
 from maintenance.migrate_v1_to_v2 import (V2, LEGACY_SHA, IDIOMS, DECISIONS, SAMPLES, SYNTAX,
@@ -25,7 +25,7 @@ def rows(path):
 class KnowledgeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        parent = Path(r"D:\AntigravityTemp\translation-kb-v2")
+        parent = scratch_dir()
         parent.mkdir(parents=True, exist_ok=True)
         tmp = TemporaryDirectory(dir=parent, prefix="test_knowledge_")
         cls.addClassCleanup(tmp.cleanup)
