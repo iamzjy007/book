@@ -1,0 +1,69 @@
+# 仅供离线演练。模型名、能力与单价均为示例，缺价不可按免费处理。
+[providers.deepseek]
+protocol = "openai_compatible"
+base_url_env = "DEEPSEEK_BASE_URL"
+api_key_env = "DEEPSEEK_API_KEY"
+supports_prompt_cache = true
+
+[providers.bailian]
+protocol = "openai_compatible"
+base_url_env = "BAILIAN_BASE_URL"
+api_key_env = "BAILIAN_API_KEY"
+free_tier_guard = true
+
+[providers.anthropic]
+protocol = "anthropic"
+base_url_env = "ANTHROPIC_BASE_URL"
+api_key_env = "ANTHROPIC_API_KEY"
+supports_prompt_cache = true
+
+[providers.gemini]
+protocol = "gemini"
+base_url_env = "GEMINI_BASE_URL"
+api_key_env = "GEMINI_API_KEY"
+supports_prompt_cache = true
+
+[providers.openai]
+protocol = "openai_compatible"
+base_url_env = "OPENAI_BASE_URL"
+api_key_env = "OPENAI_API_KEY"
+supports_prompt_cache = true
+
+[models.deepseek_v4_pro]
+provider = "deepseek"
+model_id = "deepseek-v4-pro"
+role_tags = ["draft_strong"]
+thinking = "off"
+input_microyuan_per_1m = 9500000      # 示意单价，按实盘维护
+cached_input_microyuan_per_1m = 300000
+output_microyuan_per_1m = 28500000
+max_output_tokens = 4096
+
+[models.qwen_max]
+provider = "bailian"
+model_id = "qwen4-max"
+role_tags = ["draft_strong"]
+thinking = "off"
+response_format = "json_object"
+max_output_tokens = 4096
+
+[models.opus_5_5]
+provider = "anthropic"
+model_id = "claude-opus-5-5"
+role_tags = ["polish_voice", "high_rewrite"]
+thinking = "high"
+max_output_tokens = 4096
+
+[models.gemini_neon]
+provider = "gemini"
+model_id = "gemini-4-neon"
+role_tags = ["polish_voice", "audit_logic", "high_rewrite"]
+thinking = "high"
+max_output_tokens = 4096
+
+[models.gpt_6_3_astra]
+provider = "openai"
+model_id = "gpt-6.3-astra"
+role_tags = ["audit_logic", "high_rewrite"]
+thinking = "high"
+max_output_tokens = 4096

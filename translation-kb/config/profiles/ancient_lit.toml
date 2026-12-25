@@ -1,0 +1,14 @@
+profile_id = "ancient_lit"
+display_name = "古代基督教文献"
+genre = "历史文献"
+ot_weight = 1.00
+nt_weight = 1.0
+cuv_density = 0.6
+allow_typo_fix = false
+high_risk_threshold = 2
+length_ratio_min = 0.65
+length_ratio_max = 2.8
+qa_enabled_checks = ["*"]
+qa_extra_forbidden_terms = []
+qa_exempt_terms = []
+notes = "尊重异文与缺文。缺文标〔缺文〕，校者拟补标〔拟补：…〕。"

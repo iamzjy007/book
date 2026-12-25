@@ -1,0 +1,28 @@
+# config/routing.example.toml（按体裁路由配置示例）
+[budget]
+default_run_cap_microyuan = 50000000  # 单次作业预算硬上限，超额熔断停止
+dry_run_default = true
+
+[routes.prophetic]
+draft_low_med = ["deepseek_v4_pro", "qwen_max"]
+high_direct_rewrite = ["opus_5_5", "gemini_neon"]
+polish_patch = ["opus_5_5", "gemini_neon"]
+optional_logic_audit = []             # 出版级再开启 ["gpt_6_3_astra"]
+
+[routes.ancient_lit]
+draft_low_med = ["deepseek_v4_pro", "qwen_max"]
+high_direct_rewrite = ["gemini_neon", "opus_5_5"]
+polish_patch = ["opus_5_5", "gemini_neon"]
+optional_logic_audit = ["gpt_6_3_astra"]
+
+[routes.sermon]
+draft_low_med = ["deepseek_v4_pro", "qwen_max"]
+high_direct_rewrite = ["opus_5_5", "gemini_neon"]
+polish_patch = ["opus_5_5", "gemini_neon"]
+optional_logic_audit = []
+
+[routes.theology]
+draft_low_med = ["deepseek_v4_pro", "qwen_max"]
+high_direct_rewrite = ["gemini_neon", "opus_5_5"]
+polish_patch = ["opus_5_5", "gemini_neon"]
+optional_logic_audit = ["gpt_6_3_astra"]

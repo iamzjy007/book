@@ -1,0 +1,11 @@
+# Chapter ends only where local engwebp and cmn-cu89s disagree.
+# Provisional versification from kjv.gz, Authorized Version Textfile 930105,
+# compressed SHA-256 7f0db8c5cdf298ba99c60ede495c3909548b525fe6fa32679ff9188e9474b9ca.
+# Neither eBible nor scrollmapper has been verified against this local witness.
+# Do not use these boundaries to remap or interpolate text across editions.
+# code	ch	KJV-local	WEB	CUV
+3JO	1	14	14	15
+JOH	7	53	53	52
+REV	12	17	17	18
+ROM	14	23	26	23
+ROM	16	27	25	27

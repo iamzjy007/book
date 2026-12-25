@@ -1,0 +1,36 @@
+trigger	level	preferred_zh	variants	boundary
+God	EXCLUDE
+Christ	EXCLUDE
+Lord	EXCLUDE
+Jesus	EXCLUDE
+Day	EXCLUDE
+Death	EXCLUDE
+Repentance	EXCLUDE
+Anointed	EXCLUDE
+Deus	EXCLUDE
+θεός	EXCLUDE
+Mattathias	HARD_LOCK	马他提亚
+Antiochus	HARD_LOCK	安提阿古
+Artaxerxes	HARD_LOCK	亚达薛西
+episcopus	HARD_LOCK	主教
+proconsul	HARD_LOCK	行省总督
+dominus	CONTEXT_CHOICE	主	陛下|君主
+κύριος	CONTEXT_CHOICE	主	陛下|君主
+martyr	CONTEXT_CHOICE	殉道者	作见证
+μάρτυς	CONTEXT_CHOICE	殉道者	作见证
+presbyter	CONTEXT_CHOICE	长老	司铎
+diaconus	CONTEXT_CHOICE	执事
+subdiaconus	CONTEXT_CHOICE	副执事
+genius	CONTEXT_CHOICE	守护神灵	守护神|精灵
+week	CONTEXT_CHOICE	七年期	周
+Ammon	CONTEXT_CHOICE
+Cyrus	CONTEXT_CHOICE
+Simeon	CONTEXT_CHOICE
+Hanan	CONTEXT_CHOICE
+Tubal	CONTEXT_CHOICE
+Son of Man	CONTEXT_CHOICE
+Chosen One	CONTEXT_CHOICE
+Mighty One	CONTEXT_CHOICE
+Perpetual One	CONTEXT_CHOICE
+Holy One blessed is He	CONTEXT_CHOICE
+Arius	CONTEXT_CHOICE	亚流	阿利乌|阿里乌斯	4 世纪教会史和尼西亚会议语境中的人物作“亚流”。马加比书中的斯巴达王作“阿利乌”，须辨别时代与身份。

@@ -6,6 +6,7 @@ import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 import uuid
+from kb.config import THINKING
 
 
 def main():
@@ -28,7 +29,10 @@ def main():
                 model_review[field] = [dict(paragraph=i,text=t) for i,t in enumerate(review[field],1)]
     data = {"model":model,"stream":False,"messages":[{"role":"system","content":instruction},
             {"role":"user","content":json.dumps(model_review,ensure_ascii=False)}]}
-    data["enable_thinking"] = False
+    thinking = os.getenv("TRANSLATION_THINKING", "off").strip().lower()
+    if thinking not in THINKING:
+        raise ValueError("无效的 TRANSLATION_THINKING")
+    data["enable_thinking"] = thinking != "off"
     headers = {"Content-Type":"application/json"}
     key = os.environ.get("TRANSLATION_API_KEY")
     if key:
@@ -41,7 +45,7 @@ def main():
         audit = Path(os.environ["TRANSLATION_USAGE_LOG"]).parent / "responses"
         audit.mkdir(exist_ok=True)
         (audit / (audit_id+".json")).write_text(json.dumps(dict(request=review,response=result),ensure_ascii=False,indent=2),encoding="utf-8")
-        record = dict(time=datetime.now(timezone.utc).isoformat(), model=model,
+        record = dict(time=datetime.now(timezone.utc).isoformat(), model=model, thinking=thinking,
                       returned_model=result.get("model"), task=review.get("task", "review"),
                       sample=os.getenv("TRANSLATION_SAMPLE"), stage=review.get("stage"),
                       request_id=review.get("request_id"), response_id=result.get("id"),

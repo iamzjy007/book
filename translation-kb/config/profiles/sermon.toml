@@ -1,0 +1,14 @@
+profile_id = "sermon"
+display_name = "证道与讲道集"
+genre = "讲台释经"
+ot_weight = 1.00
+nt_weight = 1.0
+cuv_density = 0.9
+allow_typo_fix = true
+high_risk_threshold = 3
+length_ratio_min = 0.65
+length_ratio_max = 2.8
+qa_enabled_checks = ["*"]
+qa_extra_forbidden_terms = []
+qa_exempt_terms = []
+notes = "保留修辞排比、口语呼告与释经直引。仅理顺明确的口误，保留论点。"

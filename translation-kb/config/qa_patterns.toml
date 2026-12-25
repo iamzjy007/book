@@ -1,0 +1,37 @@
+# Deterministic cues for the QA gate. A profile may exempt literal phrases.
+[register]
+ARCHAIC_REGISTER = '汝辈|汝|尔等|尔曹|焉|兮|矣|繄|欤|岂曰|盖因|夫惟|乃[以当如]'
+CALQUE_PHRASING = '进行(?![了着]?[到下中完得])(?:了|着)?[一-鿿]{2}|的情况下|就这一点而言|在某种程度上|有关于|拥有着|之事实|使得他们|使得他|藉由|关于这件事情|所进行的|对于此'
+MODERN_SLANG_OR_CORP = '赋能|迭代|抓手|干货|底层逻辑|闭环|赛道|打法|内卷|大师班|降维打击|对齐颗粒度'
+
+[meaning]
+negative_en = '''\b(?:not|never|neither|nor|no\s+one|nothing|none|cannot)\b|n['’]t\b'''
+negative_zh = '[不没无未莫毋岂难免非休勿别乏缺绝拒戒除禁零]|虚空|乌有|落空|泡影'
+modern_title = '\b(?:President|Senator|Governor|Dr\.?|Pastor|General|Judge|Prof\.?|Mr\.?|Mrs\.?|Ms\.?)\s+$'
+surname_exclusions = ['Baptist', 'Christ', 'God', 'Lord', 'The', 'And', 'In', 'Of']
+question_en = '\b(?:who|whom|whose|what|when|where|why|which|how)\b[^.!?？]*[?？]'
+question_zh = '[?？何怎岂几吗呢谁哪]|为什|难道|多久|多少|是否|可曾'
+english_whitelist = ['AMPC', 'NKJV', 'KJV', 'WEB', 'NIV', 'ESV', 'LXX']
+qe_threshold = 0.65
+
+# Same imperative context as scripture.suggestions, for canonical names only.
+[exclude_after_name]
+Mark = '\s+(?i:my|your|the|these|those|well|this|it|that|me|him|them|how|what)\b'
+Job = '\s+(?i:loss|losses|market|cuts|growth|creation|security|description|offer|offers|search|hunt|fair|interview|title|opening|openings)\b'
+
+# The existing echo_guard editorial decision also applies to initial drafts.
+[[echo]]
+source = '\bevery nation and tongue\b'
+preferred = '各国各方之民'
+
+[editorial]
+lacuna = '(?:lacuna(?:e)?|缺文|阙文|缺损|残缺|…+|\.{3,})'
+footnote = '(?:\d+|[a-zA-Z]|\*+)'
+html = '(?:a|abbr|article|aside|b|blockquote|body|br|code|div|em|figcaption|figure|h[1-6]|head|hr|html|i|img|li|link|mark|meta|ol|p|pre|q|s|section|small|span|strong|sub|sup|table|td|th|tr|u|ul)'
+
+# Exact phrases only. Other profiles and quotation roles require review.
+[short_foreign]
+ancient_lit = { body = ["Sola Gratia", "Ex nihilo", "Amen", "Selah"] }
+theology = { body = ["Sola Gratia", "Ex nihilo", "Amen", "Selah"] }
+sermon = { body = ["Amen"] }
+prophetic = { body = ["Amen"] }

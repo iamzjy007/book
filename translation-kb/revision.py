@@ -1,4 +1,4 @@
-"""Resumable same-model revision, using a private SQLite file per passage."""
+"""Resumable revision, locked to the initial worker and model unless explicitly switched."""
 import argparse
 from contextlib import closing
 import hashlib
@@ -194,14 +194,16 @@ def apply_response(db, reply):
         return status
 
 
-def run(db, worker, timeout, attempts=3):
-    identity = digest(encode([worker,os.getenv("TRANSLATION_MODEL"),os.getenv("TRANSLATION_CHAT_URL")]))
+def run(db, worker, timeout, attempts=3, allow_model_switch=False):
+    model = os.getenv("TRANSLATION_MODEL")
+    identity = digest(encode([worker,model,os.getenv("TRANSLATION_CHAT_URL")]))
     with db:
         db.execute("BEGIN IMMEDIATE")
         saved = state(db)["runner"]
-        if saved and saved != identity:
+        if saved and saved != identity and not allow_model_switch:
             raise ValueError("本次作业的模型或适配程序与首次运行不同")
-        db.execute("UPDATE job SET runner=?",(identity,))
+        if not saved:
+            db.execute("UPDATE job SET runner=?",(identity,))
     while state(db)["status"]=="进行中":
         payload = request(db)
         for attempt in range(attempts):
@@ -209,7 +211,10 @@ def run(db, worker, timeout, attempts=3):
                 result = subprocess.run(worker,input=encode(payload).encode("utf-8"),capture_output=True,timeout=timeout)
                 if result.returncode:
                     raise ValueError(f"模型适配程序退出码 {result.returncode}")
-                apply_response(db,json.loads(result.stdout.decode("utf-8-sig")))
+                reply = json.loads(result.stdout.decode("utf-8-sig"))
+                if isinstance(reply, dict) and model:
+                    reply["model"] = model
+                apply_response(db,reply)
                 break
             except (ValueError,subprocess.TimeoutExpired) as error:
                 if attempt+1 >= attempts:
@@ -253,6 +258,8 @@ def main():
         if action=="run":
             child.add_argument("--timeout",type=int,default=300)
             child.add_argument("--attempts",type=int,default=3)
+            child.add_argument("--allow-model-switch",action="store_true",
+                               help="允许本次调用切换模型或适配器，保留首次运行的默认锁定")
             child.add_argument("--worker",required=True,nargs=argparse.REMAINDER)
     args = parser.parse_args()
     try:
@@ -273,7 +280,7 @@ def main():
                 worker = args.worker[1:] if args.worker[:1]==["--"] else args.worker
                 if not worker or args.timeout<=0 or args.attempts<=0:
                     raise ValueError("请提供可执行适配程序，超时和尝试次数均须为正数")
-                output = run(db,worker,args.timeout,args.attempts)
+                output = run(db,worker,args.timeout,args.attempts,allow_model_switch=args.allow_model_switch)
             elif args.action=="export":
                 job = state(db)
                 if job["status"]!="已收敛":

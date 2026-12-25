@@ -103,11 +103,19 @@ def suggestions(db, source, lexical_hits=()):
                     break
             if notes:
                 break
+    prose = author_prose(source)
     if not notes and not supplied_version:
-        notes.extend(parallel_notes(db, author_prose(source)))
+        notes.extend(parallel_notes(db, prose))
+    # A bare or single-newline attribution can survive paragraph filtering.
+    names = aliases(db)
+    def attribution(line):
+        match = re.fullmatch(r"([\w .]+?)\.?\s+\d+\s*[:：]\s*\d+[\d,、 –—\-]*(?:\s*\(?[A-Z]{2,8}\)?)?",
+                             line.strip(), re.I)
+        return match and match[1].casefold() in names
+    prose = "\n".join(line for line in prose.splitlines() if not attribution(line))
     terms = []
     for pattern, ref, wording, limit in ALLUSIONS:
-        if re.search(pattern, source, re.I):
+        if re.search(pattern, prose, re.I):
             terms.append(f"- {ref} 用“{wording}”。{limit}")
     specific = {en.casefold() for en, in db.execute("SELECT en FROM word_senses")}
     # A sense-aware choice in this packet supersedes an older unqualified
@@ -126,7 +134,7 @@ def suggestions(db, source, lexical_hits=()):
         pattern = r"\b" + term + r"\b"
         if en == "Mark":
             pattern += r"(?!\s+(?i:my|your|the|these|those)\b)"
-        if re.search(pattern, source, flags):
+        if re.search(pattern, prose, flags):
             terms.append(f"- {en} → {zh}（{kind}，{book} {ch}:{v}）")
             if len(terms) == 8:
                 break

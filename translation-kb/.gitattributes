@@ -1,0 +1,8 @@
+# Preserve exact bytes for SHA-256 verified sources, configs, and frozen evidence snapshots
+# so fresh clones on Windows/macOS/Linux pass `maintenance.validate_v2` and `SHA256SUMS.txt` out of the box.
+sources/** text eol=lf
+config/** text eol=lf
+_collab/deliveries/round-06-evidence/** -text
+*.sqlite3 binary
+*.gz binary
+*.pdf binary

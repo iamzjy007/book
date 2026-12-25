@@ -1,0 +1,670 @@
+{
+  "examples": {
+    "details": {
+      "ex-ancient-001": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "ancient_lit"
+      },
+      "ex-ancient-002": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "ancient_lit"
+      },
+      "ex-ancient-003": {
+        "bad": {
+          "aligned": true,
+          "codes": [
+            "CALQUE_PHRASING"
+          ],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "ancient_lit"
+      },
+      "ex-ancient-004": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "ancient_lit"
+      },
+      "ex-proph-001": {
+        "bad": {
+          "aligned": true,
+          "codes": [
+            "IDIOM_MISMATCH"
+          ],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-002": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-003": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-004": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-005": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-006": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-007": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-008": {
+        "bad": {
+          "aligned": true,
+          "codes": [
+            "MODERN_SLANG_OR_CORP"
+          ],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-009": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-010": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-011": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-proph-012": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "ex-sermon-001": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "sermon"
+      },
+      "ex-sermon-002": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "sermon"
+      },
+      "ex-sermon-003": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "sermon"
+      },
+      "ex-sermon-004": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "sermon"
+      },
+      "ex-theology-001": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "theology"
+      },
+      "ex-theology-002": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "theology"
+      },
+      "ex-theology-003": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "theology"
+      },
+      "ex-theology-004": {
+        "bad": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "theology"
+      },
+      "review-dydi-030-1": {
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "review-dydi-030-2": {
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "review-dydi-030-3": {
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "review-dydi-030-4": {
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      },
+      "review-dydi-030-5": {
+        "good": {
+          "aligned": true,
+          "codes": [],
+          "escalates": false
+        },
+        "own_pair": true,
+        "profile": "prophetic"
+      }
+    },
+    "totals": {
+      "bad": {
+        "escalates": 0,
+        "flagged": 3,
+        "n": 24,
+        "unaligned": 0
+      },
+      "good": {
+        "escalates": 0,
+        "flagged": 0,
+        "n": 29,
+        "unaligned": 0
+      },
+      "n": 29,
+      "own_pair": 29,
+      "profiles": {
+        "ancient_lit": 4,
+        "prophetic": 17,
+        "sermon": 4,
+        "theology": 4
+      }
+    }
+  },
+  "exchange": {
+    "impact": {
+      "exemplars_checked": 29,
+      "results": [
+        {
+          "blocked": false,
+          "candidate_id": "t-0",
+          "codes": [
+            "SAFE_NEW"
+          ],
+          "hits": [],
+          "status": "READY_FOR_REVIEW"
+        },
+        {
+          "blocked": false,
+          "candidate_id": "t-1",
+          "codes": [
+            "SAFE_NEW"
+          ],
+          "hits": [],
+          "status": "READY_FOR_REVIEW"
+        }
+      ],
+      "summary": {
+        "BLOCKED_REGRESSION": 0,
+        "CONFLICT_REVIEW": 0,
+        "READY_FOR_REVIEW": 2
+      }
+    },
+    "tmx": {
+      "first": {
+        "inserted": 1,
+        "invalid": 0,
+        "skipped": 1
+      },
+      "kept": [
+        [
+          "book1",
+          "He is LORD.",
+          "他是耶和华。"
+        ]
+      ],
+      "second": {
+        "inserted": 0,
+        "invalid": 0,
+        "skipped": 2
+      }
+    }
+  },
+  "misaligned": {
+    "beneficial": 0,
+    "cached_tokens": null,
+    "calques": 0,
+    "comparisons": 1,
+    "completion_tokens": 1,
+    "cost_microyuan": 600,
+    "escalated": 2,
+    "escalation_rate": 2.0,
+    "estimated_samples": 0,
+    "flagship_output_tokens": 1,
+    "flagship_savings_rate": 0.75,
+    "harmful": 0,
+    "loss_rate": 1.0,
+    "losses": 1,
+    "mqm": {
+      "critical": 1,
+      "major": 1,
+      "minor": 0
+    },
+    "net_improvement": 0,
+    "paragraphs": 1,
+    "pareto": true,
+    "preference": 0.0,
+    "prompt_tokens": 200,
+    "qe_mean": null,
+    "qe_pairs": 0,
+    "samples": 1,
+    "semantic_guard": true,
+    "serious_errors": 0,
+    "term_errors": 0,
+    "tie_rate": 0.0,
+    "ties": 0,
+    "unaligned": 1,
+    "win_rate": 0.0,
+    "wins": 0
+  },
+  "python": "3.14.2",
+  "sha256": {
+    "bible-style.sqlite3": "69a143aa7bc952286ddce635cbfe2f5dc9629370c2948a79ee319f95b890a44b",
+    "config/qa_patterns.toml": "821bf9635bb20df1e04703222c363d1c7cd6afa99a1c82d25bcddc473f940861",
+    "data/knowledge-rules.sqlite3": "4fdc39dbbcc634c8975e89f33767b8db11fc0bd6734e99d0120901f9df63fb20",
+    "data/scripture-canon.sqlite3": "5b76bea580f0d9841d679d0eb498c9e280dcde55ea5a05c327e6f4d84859b1c2",
+    "eval/benchmark.py": "3e55f4a802daaaa24788834cbc72fd46d5ca76aae6fab748ae410715396d9a05",
+    "kb/cat_exchange.py": "b32a1ab0c5b0be6a477af969be803143c5e82a1561853453452e77872fbc3821",
+    "kb/flywheel.py": "67b8988e7de71d27eae002ddc47b3a7d4512adfe3af7873854747ec184701323",
+    "kb/packet.py": "4d9841a374d45fc1a292bb3d64099296c20863ced742e6081c39777e086918cc",
+    "kb/qa_gate.py": "7d02119722fa59f12f9d78cdf6679f4d28e1ca28e2bc0f2dc68e233e1d322d96"
+  },
+  "sqlite": "3.50.4",
+  "synthetic": {
+    "hybrid_theology": {
+      "beneficial": 0,
+      "cached_tokens": null,
+      "calques": 0,
+      "comparisons": 2,
+      "completion_tokens": 1,
+      "cost_microyuan": 600,
+      "escalated": 0,
+      "escalation_rate": 0.0,
+      "estimated_samples": 0,
+      "flagship_output_tokens": 1,
+      "flagship_savings_rate": 0.75,
+      "harmful": 0,
+      "loss_rate": 0.5,
+      "losses": 1,
+      "mqm": {
+        "critical": 0,
+        "major": 0,
+        "minor": 0
+      },
+      "net_improvement": 0,
+      "paragraphs": 1,
+      "pareto": null,
+      "preference": 0.5,
+      "prompt_tokens": 200,
+      "qe_mean": null,
+      "qe_pairs": 0,
+      "samples": 1,
+      "semantic_guard": false,
+      "serious_errors": 1,
+      "term_errors": 0,
+      "tie_rate": 0.0,
+      "ties": 0,
+      "unaligned": 0,
+      "win_rate": 0.5,
+      "wins": 1
+    },
+    "hybrid_vs_baseline_wins": 2,
+    "reference_visible": false,
+    "synthetic": true,
+    "systems": {
+      "direct_flagship": {
+        "beneficial": 0,
+        "cached_tokens": null,
+        "calques": 0,
+        "comparisons": 10,
+        "completion_tokens": 20,
+        "cost_microyuan": null,
+        "escalated": 0,
+        "escalation_rate": 0.0,
+        "estimated_samples": 5,
+        "flagship_output_tokens": 20,
+        "flagship_savings_rate": 0.0,
+        "harmful": 0,
+        "loss_rate": 0.4,
+        "losses": 4,
+        "mqm": {
+          "critical": 0,
+          "major": 0,
+          "minor": 0
+        },
+        "net_improvement": 0,
+        "paragraphs": 5,
+        "pareto": false,
+        "preference": 0.6,
+        "prompt_tokens": 10,
+        "qe_mean": null,
+        "qe_pairs": 0,
+        "samples": 5,
+        "semantic_guard": true,
+        "serious_errors": 1,
+        "term_errors": 0,
+        "tie_rate": 0.0,
+        "ties": 0,
+        "unaligned": 0,
+        "win_rate": 0.6,
+        "wins": 6
+      },
+      "hybrid": {
+        "beneficial": 0,
+        "cached_tokens": null,
+        "calques": 0,
+        "comparisons": 10,
+        "completion_tokens": 5,
+        "cost_microyuan": 3000,
+        "escalated": 0,
+        "escalation_rate": 0.0,
+        "estimated_samples": 0,
+        "flagship_output_tokens": 5,
+        "flagship_savings_rate": 0.75,
+        "harmful": 0,
+        "loss_rate": 0.3,
+        "losses": 3,
+        "mqm": {
+          "critical": 0,
+          "major": 0,
+          "minor": 0
+        },
+        "net_improvement": 0,
+        "paragraphs": 5,
+        "pareto": true,
+        "preference": 0.7,
+        "prompt_tokens": 1000,
+        "qe_mean": null,
+        "qe_pairs": 0,
+        "samples": 5,
+        "semantic_guard": true,
+        "serious_errors": 1,
+        "term_errors": 0,
+        "tie_rate": 0.0,
+        "ties": 0,
+        "unaligned": 0,
+        "win_rate": 0.7,
+        "wins": 7
+      },
+      "third": {
+        "beneficial": 0,
+        "cached_tokens": null,
+        "calques": 0,
+        "comparisons": 10,
+        "completion_tokens": 20,
+        "cost_microyuan": null,
+        "escalated": 0,
+        "escalation_rate": 0.0,
+        "estimated_samples": 5,
+        "flagship_output_tokens": null,
+        "flagship_savings_rate": null,
+        "harmful": 0,
+        "loss_rate": 0.8,
+        "losses": 8,
+        "mqm": {
+          "critical": 0,
+          "major": 0,
+          "minor": 0
+        },
+        "net_improvement": 0,
+        "paragraphs": 5,
+        "pareto": null,
+        "preference": 0.2,
+        "prompt_tokens": 10,
+        "qe_mean": null,
+        "qe_pairs": 0,
+        "samples": 5,
+        "semantic_guard": true,
+        "serious_errors": 0,
+        "term_errors": 0,
+        "tie_rate": 0.0,
+        "ties": 0,
+        "unaligned": 0,
+        "win_rate": 0.2,
+        "wins": 2
+      }
+    },
+    "unique_sources": 1
+  }
+}

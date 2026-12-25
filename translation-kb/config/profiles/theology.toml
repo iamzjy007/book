@@ -1,0 +1,14 @@
+profile_id = "theology"
+display_name = "神学专著与灵修经典"
+genre = "神学论证与灵修"
+ot_weight = 1.00
+nt_weight = 1.0
+cuv_density = 0.75
+allow_typo_fix = false
+high_risk_threshold = 2
+length_ratio_min = 0.65
+length_ratio_max = 2.8
+qa_enabled_checks = ["*"]
+qa_extra_forbidden_terms = []
+qa_exempt_terms = []
+notes = "保持术语、条件和论证关系，保留异文与脚注。"

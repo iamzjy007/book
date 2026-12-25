@@ -1,0 +1,23 @@
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local pre-append backups and web scraper caches (never commit private drafts/caches)
+backups/
+cache/
+
+# Local runtime secrets & live configs (commit only *.example.toml templates)
+config/models.toml
+config/routing.toml
+.env
+*.secret
+
+# Local SQLite runtime jobs, ledgers, journals, and migration backups
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.bak
+job*.sqlite3
+ledger*.sqlite3
+memory*.sqlite3

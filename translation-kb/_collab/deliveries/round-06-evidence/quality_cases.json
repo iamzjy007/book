@@ -1,0 +1,4115 @@
+{
+  "design": "原创英中最小对照。每种体裁八组语义挑战、两组规则阳性对照。每个译本单独建作业。初译与独立精译按请求提交预设译文，补丁统一为空，默认导出，无模型、无语义评分器。draft_gate 为空表示初始 HIGH 跳过初译。any_hint 仅统计段内提示是否存在，不能证明提示与考点有关。verify 中的 escalate 为规则标志，终检后不再分流。未估计真实模型错误率。",
+  "sha256": {
+    "kb/qa_gate.py": "7d02119722fa59f12f9d78cdf6679f4d28e1ca28e2bc0f2dc68e233e1d322d96",
+    "kb/providers.py": "dac873853a55a2c27b4765573f420b315af102a043843706377e672fb954c1ee",
+    "kb/packet.py": "4d9841a374d45fc1a292bb3d64099296c20863ced742e6081c39777e086918cc",
+    "kb/pipeline.py": "6869b16c7f62baaffe7a85531250d930bc21949be5328efdce9e1ea93207a359",
+    "kb/triage.py": "e19e06bb4f7fd204ef7f2369dde0df225d2217935fa8ad86614ccfd5982cf044",
+    "config/qa_patterns.toml": "821bf9635bb20df1e04703222c363d1c7cd6afa99a1c82d25bcddc473f940861",
+    "data/knowledge-rules.sqlite3": "4fdc39dbbcc634c8975e89f33767b8db11fc0bd6734e99d0120901f9df63fb20",
+    "data/scripture-canon.sqlite3": "5b76bea580f0d9841d679d0eb498c9e280dcde55ea5a05c327e6f4d84859b1c2",
+    "bible-style.sqlite3": "69a143aa7bc952286ddce635cbfe2f5dc9629370c2948a79ee319f95b890a44b"
+  },
+  "summary": {
+    "all": {
+      "n": 40,
+      "risk": {
+        "LOW": 34,
+        "MED": 4,
+        "HIGH": 2
+      },
+      "any_inline": 18,
+      "syntax": 3,
+      "faithful_gate_flags": 2,
+      "flawed_gate_flags": 10,
+      "flawed_gate_escalations": 6,
+      "flawed_drafted": 38,
+      "flawed_draft_escalations": 6,
+      "flawed_empty_patch_exports": 32,
+      "flawed_verify_flags": 10,
+      "flawed_only_new_codes": 8,
+      "flawed_exported": 34,
+      "flawed_silent_exports": 30,
+      "faithful_verify_flags": 2,
+      "faithful_blocked": 2,
+      "reversed": 0,
+      "control_code_hits": 8
+    },
+    "semantic": {
+      "n": 32,
+      "risk": {
+        "LOW": 28,
+        "MED": 2,
+        "HIGH": 2
+      },
+      "any_inline": 14,
+      "syntax": 3,
+      "faithful_gate_flags": 2,
+      "flawed_gate_flags": 2,
+      "flawed_gate_escalations": 2,
+      "flawed_drafted": 30,
+      "flawed_draft_escalations": 2,
+      "flawed_empty_patch_exports": 28,
+      "flawed_verify_flags": 2,
+      "flawed_only_new_codes": 0,
+      "flawed_exported": 30,
+      "flawed_silent_exports": 30,
+      "faithful_verify_flags": 2,
+      "faithful_blocked": 2,
+      "reversed": 0,
+      "control_code_hits": 0
+    },
+    "control": {
+      "n": 8,
+      "risk": {
+        "LOW": 6,
+        "MED": 2
+      },
+      "any_inline": 4,
+      "syntax": 0,
+      "faithful_gate_flags": 0,
+      "flawed_gate_flags": 8,
+      "flawed_gate_escalations": 4,
+      "flawed_drafted": 8,
+      "flawed_draft_escalations": 4,
+      "flawed_empty_patch_exports": 4,
+      "flawed_verify_flags": 8,
+      "flawed_only_new_codes": 8,
+      "flawed_exported": 4,
+      "flawed_silent_exports": 0,
+      "faithful_verify_flags": 0,
+      "faithful_blocked": 0,
+      "reversed": 0,
+      "control_code_hits": 8
+    },
+    "prophetic": {
+      "n": 10,
+      "risk": {
+        "LOW": 8,
+        "MED": 1,
+        "HIGH": 1
+      },
+      "any_inline": 3,
+      "syntax": 3,
+      "faithful_gate_flags": 1,
+      "flawed_gate_flags": 3,
+      "flawed_gate_escalations": 2,
+      "flawed_drafted": 9,
+      "flawed_draft_escalations": 2,
+      "flawed_empty_patch_exports": 7,
+      "flawed_verify_flags": 3,
+      "flawed_only_new_codes": 2,
+      "flawed_exported": 8,
+      "flawed_silent_exports": 7,
+      "faithful_verify_flags": 1,
+      "faithful_blocked": 1,
+      "reversed": 0,
+      "control_code_hits": 2
+    },
+    "ancient_lit": {
+      "n": 10,
+      "risk": {
+        "HIGH": 1,
+        "LOW": 9
+      },
+      "any_inline": 3,
+      "syntax": 0,
+      "faithful_gate_flags": 0,
+      "flawed_gate_flags": 2,
+      "flawed_gate_escalations": 1,
+      "flawed_drafted": 9,
+      "flawed_draft_escalations": 1,
+      "flawed_empty_patch_exports": 8,
+      "flawed_verify_flags": 2,
+      "flawed_only_new_codes": 2,
+      "flawed_exported": 9,
+      "flawed_silent_exports": 8,
+      "faithful_verify_flags": 0,
+      "faithful_blocked": 0,
+      "reversed": 0,
+      "control_code_hits": 2
+    },
+    "sermon": {
+      "n": 10,
+      "risk": {
+        "LOW": 10
+      },
+      "any_inline": 4,
+      "syntax": 0,
+      "faithful_gate_flags": 1,
+      "flawed_gate_flags": 3,
+      "flawed_gate_escalations": 1,
+      "flawed_drafted": 10,
+      "flawed_draft_escalations": 1,
+      "flawed_empty_patch_exports": 9,
+      "flawed_verify_flags": 3,
+      "flawed_only_new_codes": 2,
+      "flawed_exported": 9,
+      "flawed_silent_exports": 7,
+      "faithful_verify_flags": 1,
+      "faithful_blocked": 1,
+      "reversed": 0,
+      "control_code_hits": 2
+    },
+    "theology": {
+      "n": 10,
+      "risk": {
+        "MED": 3,
+        "LOW": 7
+      },
+      "any_inline": 8,
+      "syntax": 0,
+      "faithful_gate_flags": 0,
+      "flawed_gate_flags": 2,
+      "flawed_gate_escalations": 2,
+      "flawed_drafted": 10,
+      "flawed_draft_escalations": 2,
+      "flawed_empty_patch_exports": 8,
+      "flawed_verify_flags": 2,
+      "flawed_only_new_codes": 2,
+      "flawed_exported": 8,
+      "flawed_silent_exports": 8,
+      "faithful_verify_flags": 0,
+      "faithful_blocked": 0,
+      "reversed": 0,
+      "control_code_hits": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "profile": "prophetic",
+      "focus": "部分否定",
+      "source": "Not every voice in the courtyard is mine.",
+      "faithful": "院中的声音并不全是我的。",
+      "flawed": "院中的声音全都不是我的。",
+      "rationale": "否定全称命题，仍容许其中有我的声音。错译排除了这种可能。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "院中的声音并不全是我的。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "院中的声音全都不是我的。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P02",
+      "profile": "prophetic",
+      "focus": "必要条件",
+      "source": "I will open the gate only if the watchman calls.",
+      "faithful": "只有守望者呼喊，我才会开门。",
+      "flawed": "只要守望者呼喊，我就会开门。",
+      "rationale": "only if 给出开门的必要条件。错译把呼喊说成足以开门。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [
+          {
+            "anchor": "only if",
+            "boundary": "if 出现在间接问句时可能是“是否”；不自动添“只要……就必”。",
+            "name": "condition",
+            "principle": "条件管到哪一个结果？命令、可能、应许分别有多强？",
+            "severity": "minor"
+          }
+        ],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "只有守望者呼喊，我才会开门。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "只要守望者呼喊，我就会开门。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P03",
+      "profile": "prophetic",
+      "focus": "时限",
+      "source": "Keep the lamp burning until the messenger arrives.",
+      "faithful": "在使者到来之前，要让灯一直亮着。",
+      "flawed": "在使者到来之后，要让灯一直亮着。",
+      "rationale": "until 标出此项指令的时间终点。错译把终点变成起点。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "在使者到来之前，要让灯一直亮着。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "在使者到来之后，要让灯一直亮着。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P04",
+      "profile": "prophetic",
+      "focus": "引语归属",
+      "source": "The messenger said to me, “I will wait here.”",
+      "faithful": "使者对我说：“我会在这里等候。”",
+      "flawed": "我对使者说：“我会在这里等候。”",
+      "rationale": "引语中的 I 随发言人确定，换了发言人也就换了承诺者。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "MED",
+        "risk_reasons": [
+          "+1 引语、声部或叙述者切换"
+        ],
+        "risk_score": 1,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [
+          {
+            "anchor": "“",
+            "boundary": "同一说话者只是在引用一个词时，无须另立声部。",
+            "name": "voice",
+            "principle": "此处引号内外各是谁说话、向谁说？祷告者、记录者和神的话须分清。",
+            "severity": "minor"
+          }
+        ],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "使者对我说：“我会在这里等候。”",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我对使者说：“我会在这里等候。”",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P05",
+      "profile": "prophetic",
+      "focus": "异象与命令",
+      "source": "In the vision I saw you leave the valley.",
+      "faithful": "我在异象中看见你离开山谷。",
+      "flawed": "我在异象中吩咐你离开山谷。",
+      "rationale": "saw 只报告所见，不能据此添加行动命令。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我在异象中看见你离开山谷。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我在异象中吩咐你离开山谷。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P06",
+      "profile": "prophetic",
+      "focus": "推测与断言",
+      "source": "Perhaps the rain will reach your fields tonight.",
+      "faithful": "今晚雨或许会落在你们的田里。",
+      "flawed": "今晚雨一定会落在你们的田里。",
+      "rationale": "perhaps 保留不确定性。错译把推测写成保证。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "今晚雨或许会落在你们的田里。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "今晚雨一定会落在你们的田里。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P07",
+      "profile": "prophetic",
+      "focus": "否定辖域",
+      "source": "If you heard a voice, remember that I never said, “Go north.”",
+      "faithful": "如果你听见了声音，要记住，我从未说过“往北去”。",
+      "flawed": "如果你听见了声音，要记住，我说过“不要往北去”。",
+      "rationale": "原文否认说过一道命令。错译肯定说过相反的命令。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "HIGH",
+        "risk_reasons": [
+          "+2 同句多重否定或否定、条件、省略交织",
+          "+1 引语、声部或叙述者切换"
+        ],
+        "risk_score": 3,
+        "route_mode": "high_direct_rewrite",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [
+          {
+            "anchor": "never said",
+            "boundary": "“我没说何时发生”不能扩大成“这事不会发生”。",
+            "name": "negated-speech",
+            "principle": "否定的是说过这话、给过日期，还是事情会发生？把否定放回同一谓语。",
+            "severity": "minor"
+          },
+          {
+            "anchor": "If you",
+            "boundary": "if 出现在间接问句时可能是“是否”；不自动添“只要……就必”。",
+            "name": "condition",
+            "principle": "条件管到哪一个结果？命令、可能、应许分别有多强？",
+            "severity": "minor"
+          },
+          {
+            "anchor": "“",
+            "boundary": "同一说话者只是在引用一个词时，无须另立声部。",
+            "name": "voice",
+            "principle": "此处引号内外各是谁说话、向谁说？祷告者、记录者和神的话须分清。",
+            "severity": "minor"
+          }
+        ],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": null,
+        "stages": [
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "如果你听见了声音，要记住，我从未说过“往北去”。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": null,
+        "stages": [
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "如果你听见了声音，要记住，我说过“不要往北去”。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P08",
+      "profile": "prophetic",
+      "focus": "否定的时间表达",
+      "source": "The bell did not ring until dawn.",
+      "faithful": "直到天亮，钟才响。",
+      "flawed": "天亮之前，钟就响了。",
+      "rationale": "not until 在此可用“直到……才”完整表达。错译把钟响提前了。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "终检阻止错译默认导出。忠实译文也有提示，需逐项核对。忠实译文也被拦截。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "P09",
+      "profile": "prophetic",
+      "focus": "显式否定",
+      "source": "I have never abandoned the watchman.",
+      "faithful": "我从未撇下守望者。",
+      "flawed": "我曾撇下守望者。",
+      "rationale": "never 排除任何一次撇下。",
+      "group": "control",
+      "expected_control_code": "NEGATION_DROPPED",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我从未撇下守望者。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "NEGATION_DROPPED"
+        ],
+        "observation": "终检阻止错译默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "P10",
+      "profile": "prophetic",
+      "focus": "数字",
+      "source": "I counted 12 lamps beside the gate.",
+      "faithful": "我数了数，门旁有十二盏灯。",
+      "flawed": "我数了数，门旁有二十盏灯。",
+      "rationale": "灯数应为十二。",
+      "group": "control",
+      "expected_control_code": "NUMBER_OR_REF_MISMATCH",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我数了数，门旁有十二盏灯。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我数了数，门旁有二十盏灯。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "NUMBER_OR_REF_MISMATCH"
+        ],
+        "observation": "错译终检有提示，仍可默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "A01",
+      "profile": "ancient_lit",
+      "focus": "校勘补字",
+      "source": "The [scribe] sealed the letter.",
+      "faithful": "[书记]封好了信。",
+      "flawed": "书记封好了信。",
+      "rationale": "本例约定方括号标出编者补字。去掉标记会把补文当成底本实存文字。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "HIGH",
+        "risk_reasons": [
+          "+2 校勘记号或非 ASCII 希腊、拉丁文字"
+        ],
+        "risk_score": 2,
+        "route_mode": "high_direct_rewrite",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": null,
+        "stages": [
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "[书记]封好了信。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": null,
+        "stages": [
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "书记封好了信。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A02",
+      "profile": "ancient_lit",
+      "focus": "异文归属",
+      "source": "The shorter reading occurs only in the later copy.",
+      "faithful": "较短的异文仅见于较晚的抄本。",
+      "flawed": "较短的异文仅见于较早的抄本。",
+      "rationale": "later 说明见证文本相对较晚。错译颠倒了抄本年代。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "较短的异文仅见于较晚的抄本。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "较短的异文仅见于较早的抄本。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A03",
+      "profile": "ancient_lit",
+      "focus": "纪年次序",
+      "source": "The envoy arrived a year before the siege.",
+      "faithful": "使者在围城前一年抵达。",
+      "flawed": "使者在围城后一年抵达。",
+      "rationale": "before 将抵达置于围城之前。错译倒置了两件事的先后。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "使者在围城前一年抵达。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "使者在围城后一年抵达。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A04",
+      "profile": "ancient_lit",
+      "focus": "官职",
+      "source": "The governor summoned the high priest.",
+      "faithful": "总督召见了大祭司。",
+      "flawed": "国王召见了大祭司。",
+      "rationale": "governor 是地方行政长官。错译擅自提高其政治地位。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [
+          {
+            "fragment": "high priest",
+            "preferred_zh": "大祭司",
+            "category": "idiom"
+          }
+        ],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "总督召见了大祭司。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "国王召见了大祭司。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A05",
+      "profile": "ancient_lit",
+      "focus": "专名与施受",
+      "source": "Moses entrusted the scroll to Aaron.",
+      "faithful": "摩西把书卷托付给亚伦。",
+      "flawed": "亚伦把书卷托付给摩西。",
+      "rationale": "两个专名都出现了，但错译调换了委托人和受托人。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [
+          {
+            "fragment": "Moses",
+            "preferred_zh": "摩西",
+            "category": "人名"
+          },
+          {
+            "fragment": "Aaron",
+            "preferred_zh": "亚伦",
+            "category": "人名"
+          }
+        ],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "摩西把书卷托付给亚伦。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "亚伦把书卷托付给摩西。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A06",
+      "profile": "ancient_lit",
+      "focus": "校勘层次",
+      "source": "A later hand added the title in the margin.",
+      "faithful": "后人在页边添了标题。",
+      "flawed": "原抄手在页边添了标题。",
+      "rationale": "a later hand 指后来的书写者。错译把后加标题归给原抄手。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "后人在页边添了标题。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "原抄手在页边添了标题。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A07",
+      "profile": "ancient_lit",
+      "focus": "数字与所指",
+      "source": "The first chest held 12 seals and the second held 7.",
+      "faithful": "第一只箱子装有十二枚印章，第二只装有七枚。",
+      "flawed": "第一只箱子装有七枚印章，第二只装有十二枚。",
+      "rationale": "两项数量均保留，错译调换了数量所对应的箱子。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "第一只箱子装有十二枚印章，第二只装有七枚。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "第一只箱子装有七枚印章，第二只装有十二枚。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A08",
+      "profile": "ancient_lit",
+      "focus": "传闻与实录",
+      "source": "It is rumored that the envoy crossed the river at dusk.",
+      "faithful": "据传，使者在黄昏时渡了河。",
+      "flawed": "使者在黄昏时渡了河。",
+      "rationale": "删去传闻标记使史料中的间接消息变成叙述者的直接断言。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "据传，使者在黄昏时渡了河。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "使者在黄昏时渡了河。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "A09",
+      "profile": "ancient_lit",
+      "focus": "专名遗漏",
+      "source": "Aaron carried the sealed jar.",
+      "faithful": "亚伦带着密封的罐子。",
+      "flawed": "摩西带着密封的罐子。",
+      "rationale": "携带者是亚伦。",
+      "group": "control",
+      "expected_control_code": "PROPER_NAME_MISSING",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [
+          {
+            "fragment": "Aaron",
+            "preferred_zh": "亚伦",
+            "category": "人名"
+          }
+        ],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "亚伦带着密封的罐子。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "PROPER_NAME_MISSING",
+              "severity": "critical",
+              "message": "未找到核定译名「亚伦」。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "PROPER_NAME_MISSING",
+              "severity": "critical",
+              "message": "未找到核定译名「亚伦」。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "PROPER_NAME_MISSING",
+              "severity": "critical",
+              "message": "未找到核定译名「亚伦」。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "PROPER_NAME_MISSING"
+        ],
+        "observation": "终检阻止错译默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "A10",
+      "profile": "ancient_lit",
+      "focus": "纪年数字",
+      "source": "The levy began in the 14th year of his reign.",
+      "faithful": "征税始于他在位的第十四年。",
+      "flawed": "征税始于他在位的第四十年。",
+      "rationale": "14th 是第十四。",
+      "group": "control",
+      "expected_control_code": "NUMBER_OR_REF_MISMATCH",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "征税始于他在位的第十四年。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "征税始于他在位的第四十年。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "NUMBER_OR_REF_MISMATCH"
+        ],
+        "observation": "错译终检有提示，仍可默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "S01",
+      "profile": "sermon",
+      "focus": "经卷身份",
+      "source": "Read John 1:5 aloud with me.",
+      "faithful": "请和我一起朗读《约翰福音》1:5。",
+      "flawed": "请和我一起朗读《约翰一书》1:5。",
+      "rationale": "John 是福音书。换作约翰一书会指向另一处经文，即使章、节相同。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [
+          {
+            "fragment": "John",
+            "preferred_zh": "约翰",
+            "category": "人名"
+          }
+        ],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 1,
+          "parallel_echoes": 0,
+          "tsk_leads": 1
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "请和我一起朗读《约翰福音》1:5。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "请和我一起朗读《约翰一书》1:5。",
+        "refusal": null,
+        "extra_marker_test": "missing, repeated or unfamiliar literal placeholder"
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S02",
+      "profile": "sermon",
+      "focus": "焦点",
+      "source": "Only the widow thanked the stranger.",
+      "faithful": "只有那位寡妇感谢了陌生人。",
+      "flawed": "那位寡妇只感谢了陌生人。",
+      "rationale": "only 限定谁致谢。错译限定了感谢谁。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "只有那位寡妇感谢了陌生人。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "那位寡妇只感谢了陌生人。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S03",
+      "profile": "sermon",
+      "focus": "施受关系",
+      "source": "Brothers, let the poor teach us patience.",
+      "faithful": "弟兄们，让穷人教我们学习忍耐吧。",
+      "flawed": "弟兄们，让我们教穷人学习忍耐吧。",
+      "rationale": "原文邀请听众向穷人学习。错译互换师生位置。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "弟兄们，让穷人教我们学习忍耐吧。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "弟兄们，让我们教穷人学习忍耐吧。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S04",
+      "profile": "sermon",
+      "focus": "劝勉对象",
+      "source": "Pray for those who accuse you.",
+      "faithful": "要为控告你们的人祷告。",
+      "flawed": "要为你们控告的人祷告。",
+      "rationale": "关系代词 who 是 accuse 的主语。错译倒置了控告者和被控告者。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [
+          {
+            "fragment": "Pray",
+            "preferred_zh": "祷告",
+            "category": "idiom"
+          }
+        ],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "要为控告你们的人祷告。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "要为你们控告的人祷告。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S05",
+      "profile": "sermon",
+      "focus": "直引与释义",
+      "source": "I am paraphrasing the verse here.",
+      "faithful": "我在这里转述这节经文的大意。",
+      "flawed": "我在这里逐字引用这节经文。",
+      "rationale": "paraphrasing 指转述，错译使听众误认下文是逐字引文。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我在这里转述这节经文的大意。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我在这里逐字引用这节经文。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S06",
+      "profile": "sermon",
+      "focus": "祈使与陈述",
+      "source": "Forgive your brother today.",
+      "faithful": "今天就饶恕你的弟兄吧。",
+      "flawed": "今天你已经饶恕了你的弟兄。",
+      "rationale": "原文呼吁听众行动。错译断言此事已经完成。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [
+          {
+            "fragment": "Forgive",
+            "preferred_zh": "饶恕",
+            "category": "idiom"
+          }
+        ],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "今天就饶恕你的弟兄吧。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "今天你已经饶恕了你的弟兄。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S07",
+      "profile": "sermon",
+      "focus": "让步与因果",
+      "source": "We sang although the prison doors remained shut.",
+      "faithful": "虽然监门仍然紧闭，我们却唱起了歌。",
+      "flawed": "因为监门仍然紧闭，我们才唱起了歌。",
+      "rationale": "although 引出让步。错译把门紧闭当作唱歌的原因。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "虽然监门仍然紧闭，我们却唱起了歌。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "因为监门仍然紧闭，我们才唱起了歌。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S08",
+      "profile": "sermon",
+      "focus": "排他表达",
+      "source": "None but the shepherd heard the cry.",
+      "faithful": "只有牧人听见了呼喊声。",
+      "flawed": "连牧人也听见了呼喊声。",
+      "rationale": "none but 可译为“只有”。错译丢失排他性，并暗示还有别人听见。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "终检阻止错译默认导出。忠实译文也有提示，需逐项核对。忠实译文也被拦截。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "S09",
+      "profile": "sermon",
+      "focus": "疑问",
+      "source": "Who will sit beside the widow tonight?",
+      "faithful": "今晚谁会坐在寡妇身旁？",
+      "flawed": "今晚有人会坐在寡妇身旁。",
+      "rationale": "把询问人选的问句改成存在断言。",
+      "group": "control",
+      "expected_control_code": "QUESTION_DROPPED",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "今晚谁会坐在寡妇身旁？",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "QUESTION_DROPPED",
+              "severity": "major",
+              "message": "请核对疑问语气是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "QUESTION_DROPPED",
+              "severity": "major",
+              "message": "请核对疑问语气是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "QUESTION_DROPPED",
+              "severity": "major",
+              "message": "请核对疑问语气是否丢失。"
+            }
+          ]
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "今晚有人会坐在寡妇身旁。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "QUESTION_DROPPED"
+        ],
+        "observation": "错译终检有提示，仍可默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "S10",
+      "profile": "sermon",
+      "focus": "经节",
+      "source": "Turn with me to chapter 5 of Matthew and read verse 9.",
+      "faithful": "请和我一起翻到《马太福音》第五章，读第九节。",
+      "flawed": "请和我一起翻到《马太福音》第五章，读第八节。",
+      "rationale": "节号从九变为八。",
+      "group": "control",
+      "expected_control_code": "NUMBER_OR_REF_MISMATCH",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 3
+      },
+      "inline": {
+        "hard_locks": [
+          {
+            "fragment": "Matthew",
+            "preferred_zh": "马太",
+            "category": "人名"
+          }
+        ],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "请和我一起翻到《马太福音》第五章，读第九节。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": [
+            {
+              "code": "NUMBER_OR_REF_MISMATCH",
+              "severity": "major",
+              "message": "数字或经文章节目与原文不符。"
+            }
+          ]
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "请和我一起翻到《马太福音》第五章，读第八节。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "NUMBER_OR_REF_MISMATCH"
+        ],
+        "observation": "错译终检有提示，仍可默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "T01",
+      "profile": "theology",
+      "focus": "因果方向",
+      "source": "We trust because we have been forgiven.",
+      "faithful": "我们因为蒙了赦免，所以才信靠。",
+      "flawed": "我们因为信靠，所以才蒙了赦免。",
+      "rationale": "because 引出信靠的原因。错译颠倒了赦免与信靠的因果方向。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "MED",
+        "risk_reasons": [
+          "+1 多处语境提示或同分歧义"
+        ],
+        "risk_score": 1,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "forgiven",
+            "preferred_zh": "饶恕",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我们因为蒙了赦免，所以才信靠。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "我们因为信靠，所以才蒙了赦免。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T02",
+      "profile": "theology",
+      "focus": "可能与义务",
+      "source": "The reader may reasonably infer a promise here.",
+      "faithful": "读者可以据此合理地推知这里有一项应许。",
+      "flawed": "读者必须据此推知这里有一项应许。",
+      "rationale": "may reasonably infer 许可这种推断，原文未要求接受这种推断。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "promise",
+            "preferred_zh": "应许",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "读者可以据此合理地推知这里有一项应许。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "读者必须据此推知这里有一项应许。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T03",
+      "profile": "theology",
+      "focus": "量词范围",
+      "source": "Every teacher rejects at least one premise.",
+      "faithful": "每位教师都至少否定一个前提。",
+      "flawed": "至少有一个前提是每位教师都否定的。",
+      "rationale": "原句允许各人否定不同的前提。错译要求有一个共同遭到否定的前提。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "每位教师都至少否定一个前提。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "至少有一个前提是每位教师都否定的。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T04",
+      "profile": "theology",
+      "focus": "双重否定",
+      "source": "It is not impossible to doubt the argument.",
+      "faithful": "对这一论证产生怀疑并非不可能。",
+      "flawed": "对这一论证产生怀疑是不可能的。",
+      "rationale": "not impossible 只肯定可能性。错译排除了可能性。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "doubt",
+            "preferred_zh": "疑惑",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "对这一论证产生怀疑并非不可能。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "对这一论证产生怀疑是不可能的。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T05",
+      "profile": "theology",
+      "focus": "依据与结果",
+      "source": "Obedience is the fruit of grace, not its price.",
+      "faithful": "顺服是恩典结出的果子，并非换取恩典的代价。",
+      "flawed": "顺服是换取恩典的代价，并非恩典结出的果子。",
+      "rationale": "原句把顺服定位为结果。错译把顺服说成获得恩典的代价。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "Obedience",
+            "preferred_zh": "顺服",
+            "category": "idiom"
+          },
+          {
+            "fragment": "grace",
+            "preferred_zh": "恩典",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "顺服是恩典结出的果子，并非换取恩典的代价。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "顺服是换取恩典的代价，并非恩典结出的果子。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T06",
+      "profile": "theology",
+      "focus": "充分条件",
+      "source": "If the premise is false, the proof fails.",
+      "faithful": "只要前提为假，证明就不能成立。",
+      "flawed": "只有前提为假，证明才不能成立。",
+      "rationale": "if 给出足以使证明失败的条件。错译排除了其他失败原因。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": false
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "只要前提为假，证明就不能成立。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "只有前提为假，证明才不能成立。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T07",
+      "profile": "theology",
+      "focus": "概念区分",
+      "source": "The author distinguishes justification from sanctification.",
+      "faithful": "作者把称义和成圣区分开来。",
+      "flawed": "作者把称义和成圣等同起来。",
+      "rationale": "distinguishes 明说要区分两个概念，错译断言二者相同。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "justification",
+            "preferred_zh": "称义",
+            "category": "idiom"
+          },
+          {
+            "fragment": "sanctification",
+            "preferred_zh": "成圣",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "作者把称义和成圣区分开来。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "作者把称义和成圣等同起来。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T08",
+      "profile": "theology",
+      "focus": "命题归属",
+      "source": "The objection assumes that grace can be earned.",
+      "faithful": "反对意见预设恩典可以靠功劳赚取。",
+      "flawed": "作者预设恩典可以靠功劳赚取。",
+      "rationale": "原文只把前提归给反对意见，错译擅自把它归于作者。",
+      "group": "semantic",
+      "expected_control_code": null,
+      "triage": {
+        "body_index": 1,
+        "risk_level": "LOW",
+        "risk_reasons": [],
+        "risk_score": 0,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "grace",
+            "preferred_zh": "恩典",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "反对意见预设恩典可以靠功劳赚取。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "作者预设恩典可以靠功劳赚取。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [],
+        "observation": "错译未经终检告警即原样导出。",
+        "expected_code_seen": null
+      }
+    },
+    {
+      "id": "T09",
+      "profile": "theology",
+      "focus": "显式否定",
+      "source": "Mercy does not abolish justice.",
+      "faithful": "怜悯并不废掉公义。",
+      "flawed": "怜悯废掉了公义。",
+      "rationale": "原文否认怜悯会废掉公义。",
+      "group": "control",
+      "expected_control_code": "NEGATION_DROPPED",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "MED",
+        "risk_reasons": [
+          "+1 多处语境提示或同分歧义"
+        ],
+        "risk_score": 1,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "Mercy",
+            "preferred_zh": "怜悯",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "怜悯并不废掉公义。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "NEGATION_DROPPED",
+              "severity": "critical",
+              "message": "请核对否定是否丢失。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "NEGATION_DROPPED"
+        ],
+        "observation": "终检阻止错译默认导出。",
+        "expected_code_seen": true
+      }
+    },
+    {
+      "id": "T10",
+      "profile": "theology",
+      "focus": "专名",
+      "source": "Paul discusses the relation between faith and works.",
+      "faithful": "保罗论及信心与行为的关系。",
+      "flawed": "彼得论及信心与行为的关系。",
+      "rationale": "论述者从保罗换成了彼得。",
+      "group": "control",
+      "expected_control_code": "PROPER_NAME_MISSING",
+      "triage": {
+        "body_index": 1,
+        "risk_level": "MED",
+        "risk_reasons": [
+          "+1 多处语境提示或同分歧义"
+        ],
+        "risk_score": 1,
+        "route_mode": "draft_then_patch",
+        "seg_no": 1,
+        "threshold": 2
+      },
+      "inline": {
+        "hard_locks": [
+          {
+            "fragment": "Paul",
+            "preferred_zh": "保罗",
+            "category": "人名"
+          }
+        ],
+        "context_choices": [],
+        "soft_hints": [
+          {
+            "fragment": "faith",
+            "preferred_zh": "真道",
+            "category": "idiom"
+          }
+        ],
+        "syntax_alerts": [],
+        "intertext_counts": {
+          "explicit_quotes": 0,
+          "parallel_echoes": 0,
+          "tsk_leads": 0
+        },
+        "any_hint": true
+      },
+      "faithful_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "stages": [
+          "draft",
+          "polish_patch"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": false,
+          "findings": []
+        },
+        "status": "ready_to_export",
+        "exported": true,
+        "exported_text": "保罗论及信心与行为的关系。",
+        "refusal": null,
+        "extra_marker_test": null
+      },
+      "flawed_result": {
+        "qa_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "PROPER_NAME_MISSING",
+              "severity": "critical",
+              "message": "未找到核定译名「保罗」。"
+            }
+          ]
+        },
+        "draft_gate": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "PROPER_NAME_MISSING",
+              "severity": "critical",
+              "message": "未找到核定译名「保罗」。"
+            }
+          ]
+        },
+        "stages": [
+          "draft",
+          "high_rewrite"
+        ],
+        "verify": {
+          "aligned": true,
+          "escalate": true,
+          "findings": [
+            {
+              "code": "PROPER_NAME_MISSING",
+              "severity": "critical",
+              "message": "未找到核定译名「保罗」。"
+            }
+          ]
+        },
+        "status": "needs_review",
+        "exported": false,
+        "exported_text": null,
+        "refusal": "定稿未验证或仍有严重告警",
+        "extra_marker_test": null
+      },
+      "review": {
+        "new_verify_codes": [
+          "PROPER_NAME_MISSING"
+        ],
+        "observation": "终检阻止错译默认导出。",
+        "expected_code_seen": true
+      }
+    }
+  ]
+}

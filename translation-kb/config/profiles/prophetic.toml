@@ -1,0 +1,14 @@
+profile_id = "prophetic"
+display_name = "现代先知话语"
+genre = "宣告与劝勉"
+ot_weight = 0.85
+nt_weight = 1.0
+cuv_density = 0.9
+allow_typo_fix = true
+high_risk_threshold = 3
+length_ratio_min = 0.65
+length_ratio_max = 2.8
+qa_enabled_checks = ["*"]
+qa_extra_forbidden_terms = []
+qa_exempt_terms = []
+notes = "保留说话者与受话者。仅修有明确依据的笔误，附本篇原文修正说明。"

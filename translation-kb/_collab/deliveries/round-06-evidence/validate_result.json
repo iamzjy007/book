@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "canon": {
+      "books": {
+        "cmn-cu89s": 66,
+        "engwebp": 66
+      },
+      "crossrefs": 63663,
+      "foreign_key_errors": 0,
+      "fts_rows": 31098,
+      "integrity": "ok",
+      "ok": true,
+      "proper_names": 1052
+    },
+    "config": {
+      "guides": 5,
+      "models": 5,
+      "ok": true,
+      "profiles": [
+        "ancient_lit",
+        "prophetic",
+        "sermon",
+        "theology"
+      ],
+      "routes": 4
+    },
+    "knowledge": {
+      "editorial_decisions": 32,
+      "kb_meta": 22,
+      "lexicon_context": 1452,
+      "lexicon_entry": 1496,
+      "lexicon_ref": 2089,
+      "lexicon_trigger": 2121,
+      "lexicon_trigger_token": 4288,
+      "ok": true,
+      "profiles": 4,
+      "qa_patterns": 3,
+      "style_exemplars": 29,
+      "syntax_transfer_rules": 12,
+      "translation_memory": 0,
+      "usage_stats": 260
+    },
+    "legacy": {
+      "foreign_key_errors": 0,
+      "integrity": "ok",
+      "ok": true,
+      "sha256": "69a143aa7bc952286ddce635cbfe2f5dc9629370c2948a79ee319f95b890a44b"
+    },
+    "tests": {
+      "errors": 0,
+      "expected_failures": 0,
+      "failed_cases": [],
+      "failures": 0,
+      "ok": true,
+      "ran": 218,
+      "skipped": 0,
+      "unexpected_successes": 0
+    }
+  },
+  "ok": true
+}

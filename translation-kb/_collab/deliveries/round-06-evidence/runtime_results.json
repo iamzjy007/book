@@ -1,0 +1,295 @@
+{
+  "environment": {
+    "python": "3.14.2",
+    "sqlite": "3.50.4",
+    "file_sha256": {
+      "cli.py": "dc6a81cc0e1c4f2ef01d105d1cbe9631f9b7d7f47ca7ebd25ce1a5b2d5bbe5f4",
+      "kb/qa_gate.py": "7d02119722fa59f12f9d78cdf6679f4d28e1ca28e2bc0f2dc68e233e1d322d96",
+      "kb/packet.py": "4d9841a374d45fc1a292bb3d64099296c20863ced742e6081c39777e086918cc",
+      "kb/pipeline.py": "6869b16c7f62baaffe7a85531250d930bc21949be5328efdce9e1ea93207a359",
+      "kb/transport.py": "e6b9ac85b5e6c264378a33c6935a52da884205232407ee95dcd8ae149c48cdca",
+      "kb/providers.py": "dac873853a55a2c27b4765573f420b315af102a043843706377e672fb954c1ee",
+      "kb/config.py": "a85b22fab75269f0a68cfaeefa8e4dde398414c624397b3c6a25977d709efcdd",
+      "kb/ledger.py": "cda81fe9504a440d273de9c59338b683e04bd88460239eaf8e26bc8e9199336e",
+      "kb/cat_exchange.py": "b32a1ab0c5b0be6a477af969be803143c5e82a1561853453452e77872fbc3821",
+      "config/models.example.toml": "4798eddf299565e4873ff97b2d8b1220fb8a41524e921e9fb55ff6086cb361eb",
+      "config/routing.example.toml": "253665b513f63c0a313f5ce9038841775d0a12495c26bc3d4b7862f45b4f59c9"
+    },
+    "scope": "Synthetic offline cases only; all cost figures are simulated microyuan."
+  },
+  "strict_gate": [
+    {
+      "case": "heading_lost",
+      "source": "# At dusk\n\nThe lantern glowed.",
+      "target": "灯亮了。",
+      "exit": 0,
+      "aligned": true,
+      "codes": []
+    },
+    {
+      "case": "citation_lost",
+      "source": "Jesus wept.\n\nJohn 11:35",
+      "target": "耶稣哭了。",
+      "exit": 0,
+      "aligned": true,
+      "codes": []
+    },
+    {
+      "case": "citation_changed",
+      "source": "Jesus wept.\n\nJohn 11:35",
+      "target": "耶稣哭了。\n\nJohn 11:36",
+      "exit": 0,
+      "aligned": true,
+      "codes": []
+    },
+    {
+      "case": "negation_lost_control",
+      "source": "The lantern did not glow.",
+      "target": "灯亮了。",
+      "exit": 2,
+      "aligned": true,
+      "codes": [
+        "NEGATION_DROPPED"
+      ]
+    },
+    {
+      "case": "unchanged_short_english",
+      "source": "The lantern glowed.",
+      "target": "The lantern glowed.",
+      "exit": 0,
+      "aligned": true,
+      "codes": []
+    }
+  ],
+  "unresolved_flag": {
+    "gate": {
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "escalate_paragraphs": [
+        1
+      ],
+      "escalate_seg_nos": [
+        1
+      ]
+    },
+    "verify": {
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "escalate_paragraphs": [
+        1
+      ],
+      "escalate_seg_nos": [
+        1
+      ]
+    },
+    "verify_exit": 0,
+    "status": "ready_to_export",
+    "export_error": null,
+    "export": "灯亮了。[?待审：需查原文]",
+    "tmx_error": null,
+    "tmx_translations": [
+      "灯亮了。[?待审：需查原文]"
+    ]
+  },
+  "critical_control": {
+    "verify": {
+      "critical": 1,
+      "major": 0,
+      "minor": 0,
+      "escalate_paragraphs": [
+        1
+      ],
+      "escalate_seg_nos": [
+        1
+      ]
+    },
+    "verify_exit": 0,
+    "status": "needs_review",
+    "pending": {
+      "draft": [],
+      "polish_patch": [],
+      "high_rewrite": []
+    },
+    "export_error": "ValueError: 定稿未验证或仍有严重告警",
+    "corrected_resubmission_error": "ValueError: 该阶段无待处理段落或答复与已存结果不同"
+  },
+  "manual_job_binding": {
+    "origin": "The lantern glowed.",
+    "destination": "The door opened.",
+    "exported_prompt_has_request_id": false,
+    "id_mismatch_error": "ValueError: 答复与当前请求不符",
+    "import_without_id_exit": 0,
+    "status": "drafted",
+    "stages_after_identical_replay": 1,
+    "verify": {
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "escalate_paragraphs": [],
+      "escalate_seg_nos": []
+    },
+    "export": "灯亮了。"
+  },
+  "mixed_preview": {
+    "stages": [
+      "polish_patch",
+      "high_rewrite"
+    ],
+    "id_changed": true,
+    "neighbor_before": {},
+    "neighbor_after": {
+      "1": "灯亮了。"
+    },
+    "configured_logic_audit": [
+      "gpt_6_3_astra"
+    ],
+    "accepted_stages": [
+      "draft",
+      "polish_patch",
+      "high_rewrite"
+    ],
+    "status": "ready_to_export"
+  },
+  "masking": {
+    "source": "Write to editor@example.invalid or visit https://example.invalid and call +1 202-555-0106.",
+    "masked_text": "Write to __KB_LIT_0__ or visit __KB_LIT_1__ and call +1 202-555-0106.",
+    "visible_in_provider_payload": {
+      "editor@example.invalid": false,
+      "https://example.invalid": false,
+      "202-555-0106": true,
+      "Write to": true
+    },
+    "missing_placeholder_error": "ValueError: missing, repeated or unfamiliar literal placeholder"
+  },
+  "batching": {
+    "sentences": 12,
+    "max_body_words": 3,
+    "requests": 1,
+    "segments_per_request": [
+      12
+    ]
+  },
+  "mock_billing": {
+    "error": "ValueError: 答复未覆盖全部请求段落",
+    "first_job_cost": 0,
+    "pending_after_failure": [
+      1,
+      2
+    ],
+    "persisted_drafts": 0,
+    "ledger": [
+      {
+        "id": 1,
+        "status": "mock",
+        "actual_microyuan": 1235
+      },
+      {
+        "id": 2,
+        "status": "mock",
+        "actual_microyuan": 1235
+      }
+    ],
+    "ledger_total": 2470,
+    "job_total": 1235,
+    "repeat_dispatch_count": 0,
+    "unit_prices": {
+      "provider": "deepseek",
+      "model_id": "deepseek-v4-pro",
+      "role_tags": [
+        "draft_strong"
+      ],
+      "thinking": "off",
+      "input_microyuan_per_1m": 9500000,
+      "cached_input_microyuan_per_1m": 300000,
+      "output_microyuan_per_1m": 28500000,
+      "max_output_tokens": 4096
+    },
+    "usage_per_call": {
+      "prompt_tokens": 100,
+      "cached_tokens": 0,
+      "completion_tokens": 10
+    }
+  },
+  "reservation": {
+    "cap": 100,
+    "remaining_after_first": 55,
+    "remaining_after_reopen": 55,
+    "second_same_job_stage_error": null,
+    "remaining_after_second": 10,
+    "third_error": "BudgetExceededError: reservation would exceed the cap",
+    "rates": {
+      "input_microyuan_per_1m": 1000000,
+      "output_microyuan_per_1m": 2000000,
+      "cached_input_microyuan_per_1m": 500000,
+      "cache_write_input_microyuan_per_1m": 1250000
+    },
+    "normalized_bill": {
+      "prompt_tokens": 20,
+      "cached_tokens": 4,
+      "completion_tokens": 5,
+      "cache_creation_input_tokens": 6
+    },
+    "repeat_settle_error": "ValueError: unknown or already settled ticket",
+    "rows": [
+      {
+        "id": 1,
+        "provider": "test",
+        "model": "model",
+        "job_id": "same-job",
+        "stage": "draft",
+        "est_tokens": 30,
+        "actual_prompt_tokens": 20,
+        "actual_cached_tokens": 4,
+        "actual_completion_tokens": 5,
+        "status": "completed",
+        "usage_id": 1,
+        "reserved_microyuan": 45,
+        "actual_microyuan": 30,
+        "input_rate": 1000000,
+        "cached_rate": 500000,
+        "output_rate": 2000000,
+        "cache_write_rate": 1250000
+      },
+      {
+        "id": 2,
+        "provider": "test",
+        "model": "model",
+        "job_id": "same-job",
+        "stage": "draft",
+        "est_tokens": 30,
+        "actual_prompt_tokens": null,
+        "actual_cached_tokens": null,
+        "actual_completion_tokens": null,
+        "status": "reserved",
+        "usage_id": 2,
+        "reserved_microyuan": 45,
+        "actual_microyuan": null,
+        "input_rate": 1000000,
+        "cached_rate": 500000,
+        "output_rate": 2000000,
+        "cache_write_rate": 1250000
+      }
+    ]
+  },
+  "config_usage": {
+    "free_tier_guard": {
+      "kb/config.py": [
+        106
+      ]
+    },
+    "optional_logic_audit": {
+      "kb/config.py": [
+        10,
+        150
+      ]
+    },
+    "bailian_example_guard": true,
+    "pipeline_stages": [
+      "draft",
+      "polish_patch",
+      "high_rewrite"
+    ]
+  }
+}

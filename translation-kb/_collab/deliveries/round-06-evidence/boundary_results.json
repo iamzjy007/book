@@ -1,0 +1,1337 @@
+{
+  "citation_summary": {
+    "changed": 51,
+    "qa": 119,
+    "before": 70,
+    "after": 103,
+    "ref_match_before": 70,
+    "ref_match_after": 105,
+    "n": 125,
+    "changed_docs": 35,
+    "newly_aligned": 34,
+    "lost_alignment": 1,
+    "recovered_and_refs": 34
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 5,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 8,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 11,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 12,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 14,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 16,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 18,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 19,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 20,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 21,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 22,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 23,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 24,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 25,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 27,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 28,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 29,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 30,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 31,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 32,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 34,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 35,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 36,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 37,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 38,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 39,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 40,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 41,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 42,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 43,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 44,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 45,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 46,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 47,
+      "changed": 5,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 48,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 49,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 50,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 51,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 52,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 53,
+      "changed": 2,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 54,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 56,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 57,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 58,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 59,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 60,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 61,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 62,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 63,
+      "changed": 0,
+      "qa": false,
+      "before": true,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 64,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 65,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 66,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 67,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 68,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 69,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 70,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 71,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 73,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 74,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 75,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 76,
+      "changed": 0,
+      "qa": false,
+      "before": true,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 77,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 78,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 79,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 80,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 81,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 82,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 83,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 84,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 85,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 86,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 87,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 88,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 89,
+      "changed": 2,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 90,
+      "changed": 1,
+      "qa": false,
+      "before": true,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 91,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 92,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 93,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 94,
+      "changed": 0,
+      "qa": false,
+      "before": false,
+      "after": false,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 95,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 96,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 97,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 98,
+      "changed": 3,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 99,
+      "changed": 2,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 100,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 101,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 102,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 103,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 104,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 105,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 106,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 107,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 108,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 109,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 110,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 111,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 112,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 113,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 114,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 115,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 116,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 117,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 118,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 119,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 120,
+      "changed": 2,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 121,
+      "changed": 2,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 122,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 123,
+      "changed": 6,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 124,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 125,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 126,
+      "changed": 0,
+      "qa": false,
+      "before": false,
+      "after": false,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 127,
+      "changed": 1,
+      "qa": true,
+      "before": false,
+      "after": true,
+      "ref_match_before": false,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 128,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 129,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 130,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 131,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 132,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 133,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 134,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    },
+    {
+      "chapter": 135,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 136,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 137,
+      "changed": 0,
+      "qa": true,
+      "before": true,
+      "after": true,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 138,
+      "changed": 0,
+      "qa": false,
+      "before": false,
+      "after": false,
+      "ref_match_before": true,
+      "ref_match_after": true
+    },
+    {
+      "chapter": 139,
+      "changed": 0,
+      "qa": true,
+      "before": false,
+      "after": false,
+      "ref_match_before": false,
+      "ref_match_after": false
+    }
+  ],
+  "lexical": {
+    "AI can assist translators.": {
+      "hard_locks": [
+        [
+          "AI",
+          "艾城"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Joshua approached Ai.": {
+      "hard_locks": [
+        [
+          "Joshua",
+          "约书亚"
+        ],
+        [
+          "Ai",
+          "艾城"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Kim Clement spoke.": {
+      "hard_locks": [
+        [
+          "Clement",
+          "革利免"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Elon Musk spoke.": {
+      "hard_locks": [],
+      "context_choices": [],
+      "soft_hints": [
+        [
+          "Elon",
+          "以伦"
+        ]
+      ]
+    },
+    "I spoke to Elon.": {
+      "hard_locks": [
+        [
+          "Elon",
+          "以伦"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Job opportunities are growing.": {
+      "hard_locks": [
+        [
+          "Job",
+          "约伯"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Read Romans 5:1.": {
+      "hard_locks": [
+        [
+          "Romans",
+          "罗马人"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Romans 5:1": {
+      "hard_locks": [],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "John 3:16": {
+      "hard_locks": [],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Read John 3:16.": {
+      "hard_locks": [
+        [
+          "John",
+          "约翰"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Mark the day.": {
+      "hard_locks": [],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "Mark the evangelist came.": {
+      "hard_locks": [],
+      "context_choices": [
+        [
+          "evangelist",
+          "传福音的"
+        ]
+      ],
+      "soft_hints": []
+    },
+    "Mark wrote the Gospel.": {
+      "hard_locks": [
+        [
+          "Mark",
+          "马可"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": [
+        [
+          "Gospel",
+          "福音"
+        ]
+      ]
+    },
+    "May the LORD bless you.": {
+      "hard_locks": [
+        [
+          "LORD",
+          "耶和华"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": [
+        [
+          "bless",
+          "咒诅你们的，要为他祝福"
+        ]
+      ]
+    },
+    "My Anointed Ones": {
+      "hard_locks": [
+        [
+          "Anointed",
+          "受膏者"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    },
+    "The children use AI.": {
+      "hard_locks": [
+        [
+          "AI",
+          "艾城"
+        ]
+      ],
+      "context_choices": [],
+      "soft_hints": []
+    }
+  },
+  "maccabees": [
+    {
+      "words": 1429,
+      "source_chars": 7888,
+      "limit": null,
+      "locks": [
+        53
+      ],
+      "all_high": true,
+      "all_at_once": 39780,
+      "one_by_one": [
+        39780
+      ]
+    },
+    {
+      "words": 1429,
+      "source_chars": 7888,
+      "limit": 450,
+      "locks": [
+        19,
+        12,
+        18,
+        4
+      ],
+      "all_high": true,
+      "all_at_once": 43190,
+      "one_by_one": [
+        16709,
+        12881,
+        15908,
+        6782
+      ]
+    }
+  ]
+}
