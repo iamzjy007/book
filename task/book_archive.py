@@ -238,8 +238,15 @@ def publish(store,tag):
         stderr=(exc.stderr or "").lower()
         if "release not found" not in stderr and "http 404" not in stderr:
             raise
+        notes = "分书原文、译文、审校记录和换机资料。附件校验值见 index.json。"
+        serial = index["resources"].get("elijah-work")
+        if serial and "finished" in serial and not index["books"]:
+            notes = (f"《以利亚名录》累计快照，已定稿 {serial['finished']:,} 篇，"
+                     f"待译 {serial['ready']-serial['finished']:,} 篇。"
+                     "使用 book 的 task/translations/elijahlist/run.py status 恢复专库，"
+                     "verify 校验，export 按需导出。续译采用 translation-kb。校验值见 index.json。")
         assets.gh("release","create",tag,"-R",assets.PRIVATE_REPO,"--draft","--title",tag,
-                  "--verify-tag","--notes","分书原文、译文、审校记录和换机资料。附件校验值见 index.json。")
+                  "--verify-tag","--notes",notes)
         details=json.loads(assets.gh(*view_args))
     remote = {item["name"]:item for item in details["assets"]}
     with tempfile.TemporaryDirectory(dir=store/".work") as td:
@@ -351,7 +358,7 @@ def serial_inputs(command):
     """On a new machine retrieve only the dependencies needed by this entry point."""
     store=state.store_dir()
     required={"elijah-work":[TASK/"translations/elijahlist/任务.sqlite3"]}
-    if command not in ("status","scale","resume","export"):
+    if command not in ("status","scale","resume","export","index"):
         required["elijah-inputs"]=[TASK/"sources/elijahlist"/n for n in ("articles.jsonl","published-pages.zip","index-manifest.jsonl")]
         required["kim-reuse"]=[TASK/"translations/kim-clement"/g/n for g in assets.REUSE for n in assets.PARALLEL_FILES]
     for name,files in required.items():

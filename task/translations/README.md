@@ -44,4 +44,4 @@ SELECT rank,title,book_id,status,next_action FROM priority_queue ORDER BY rank;
 
 ## 《以利亚名录》全站刊文
 
-[全站增量翻译任务](elijahlist/README.md)按刊号保存断点。在新电脑上恢复后，可在本机打开 `elijahlist/目录.md` 阅读已完成的译文，或打开 `elijahlist/重合记录.md` 查阅与金·克莱门特定稿的逐段比对。
+[全站增量翻译任务](elijahlist/README.md)按刊号和底本版本保存断点。先运行 `python -B -X utf8 elijahlist/run.py status` 读回专库，按原刊日期接续。使用 `index` 更新目录，使用 `export --id 39` 按刊号导出读本。

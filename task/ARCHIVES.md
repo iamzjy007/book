@@ -45,11 +45,16 @@ git -C ../bookRelease push
 
 ## 已定稿版本的归档
 
-如果这次只需交接《以利亚名录》的专库和分段断点，可以单独发布进度包。把示例标签换成本次唯一的标签；英文底本也有更新时，在准备命令末尾追加 `--only-resource elijah-inputs`。
+《以利亚名录》以交班日期和累计定稿数标记快照，建议每增加约 500 篇或换机前交接。先执行 `run.py drain` 等待进程退出，然后在仓库根目录运行下列命令。每次包含完整专库及默认工作目录中待译刊号的初译、复核断点。旧版完整包仍可读取。中文读本可从专库按需生成。详见[连载任务](translations/elijahlist/README.md)。
+
+把示例标签换成本次唯一的标签；英文底本也有更新时，在准备命令末尾追加 `--only-resource elijah-inputs`。
 
 ```powershell
-$tag = 'elijah-work-20261202-01'
+python -B -X utf8 task/translations/elijahlist/run.py sync
+python -B -X utf8 task/translations/elijahlist/run.py verify
+$tag = 'elijah-work-20261226-4392'
 python -B -X utf8 task/book_archive.py prepare $tag --only-resource elijah-work
+python -B -X utf8 task/book_archive.py check $tag
 python -B -X utf8 task/book_archive.py deliver $tag
 ```
 

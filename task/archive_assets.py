@@ -209,12 +209,36 @@ def dependencies(out, archived_paths, scratch, selected=None):
         with closing(connect(ledger)) as src, closing(sqlite3.connect(copy)) as dst:
             src.backup(dst, pages=512)
             require(dst.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "serial snapshot integrity")
-        files = regular_files(p for p in files_in(ledger.parent)
-                              if p.suffix == ".md" and p != ledger.parent/"README.md")
+        from translations.elijahlist.reader import LATEST, article_md, next_ready, stats
+        with closing(connect(copy)) as snapshot:
+            snapshot.row_factory = sqlite3.Row
+            counts = stats(snapshot)
+            upcoming = next_ready(snapshot)
+            pending = {str(row[0]) for row in snapshot.execute(
+                "SELECT s.id FROM source_article s LEFT JOIN result r USING(id,version) "
+                "WHERE s.status='ready' AND r.id IS NULL")}
+            require(not pending or upcoming, "sync the serial queue before archiving")
+            for row in snapshot.execute("SELECT r.* " + LATEST):
+                data = json.loads(row["payload"])
+                require(len(data["english"]) == len(data["paragraphs"]) == row["paragraphs"]
+                        and data["review_note"].strip() and data["version"] == row["version"],
+                        f"incomplete serial result {row['id']}")
+                reader = within(ledger.parent, row["file"])
+                if reader.exists():
+                    text = article_md(data).replace("\r\n", "\n").replace("\r", "\n")
+                    require(reader.read_text("utf8") == text, f"local reader differs: {reader}")
+        files = {}
         files["files/" + ledger.relative_to(REPO).as_posix()] = copy
         checkpoints = Path(os.getenv("LOCALAPPDATA") or Path.home()/".cache")/"ElijahListTranslations/work"
-        files.update({"work/"+p.relative_to(checkpoints).as_posix():p for p in files_in(checkpoints) if p.suffix == ".json"})
-        assets["elijah-work"] = project_bundle("elijah-work", files, out)
+        for folder in checkpoints.glob("*"):
+            if folder.name.partition("-")[0] in pending and folder.is_dir() and not folder.is_symlink():
+                for p in folder.glob("*.json"):
+                    if p.name.startswith(("draft-", "review-")):
+                        files["work/"+p.relative_to(checkpoints).as_posix()] = p
+        assets["elijah-work"] = dict(project_bundle("elijah-work", files, out),
+                                    finished=counts["finished"], ready=counts["ready"],
+                                    next_id=upcoming["id"] if upcoming else None,
+                                    checkpoints=len(files)-1)
     return assets
 
 

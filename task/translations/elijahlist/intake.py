@@ -308,6 +308,9 @@ def sync_queue(db: sqlite3.Connection, records: dict[int, dict]) -> None:
         status TEXT NOT NULL CHECK (status IN ('ready', 'no_text')),
         source_sha256 TEXT NOT NULL, paragraph_count INTEGER NOT NULL, issue TEXT NOT NULL
     )""")
+    db.execute("CREATE TABLE IF NOT EXISTS publication_date(id INTEGER PRIMARY KEY, published TEXT)")
+    db.executemany("INSERT OR REPLACE INTO publication_date VALUES(?,?)",
+                   ((aid, rec.get("date") or None) for aid, rec in records.items()))
     rows = []
     for aid, rec in records.items():
         count = len(source_paragraphs(rec))

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
@@ -10,9 +11,11 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
-from contextlib import closing
+import time
+from contextlib import closing, contextmanager
 from functools import lru_cache
 from pathlib import Path
+from threading import Condition
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -98,6 +101,54 @@ def cli():
     return str(binary)
 
 
+class ModelRequests:
+    """Share one request budget across initial translations and reviews."""
+
+    def __init__(self):
+        self.condition = Condition()
+        self.limit = 20
+        self.active = 0
+        self.resume_at = 0
+        self.increase_at = time.monotonic() + 120
+
+    @contextmanager
+    def slot(self):
+        with self.condition:
+            while True:
+                remaining = self.resume_at - time.monotonic()
+                if remaining <= 0 and self.active < self.limit:
+                    self.active += 1
+                    break
+                self.condition.wait(timeout=remaining if remaining > 0 else None)
+        try:
+            yield
+        finally:
+            with self.condition:
+                self.active -= 1
+                self.condition.notify_all()
+
+    def throttled(self):
+        with self.condition:
+            now = time.monotonic()
+            if now >= self.resume_at:
+                self.limit = max(2, self.limit // 2)
+                self.resume_at = now + 60
+                self.increase_at = self.resume_at + 120
+                logging.warning('模型服务限流。暂停新请求 60 秒，恢复时最多 %s 个模型请求', self.limit)
+
+    def succeeded(self):
+        with self.condition:
+            now = time.monotonic()
+            if now >= self.increase_at and self.limit < 80:
+                self.limit += 1
+                self.increase_at = now + 120
+                self.condition.notify_all()
+
+
+MODEL_REQUESTS = ModelRequests()
+MODEL_TIMEOUT = 360
+
+
 def invoke(prompt, work):
     work.mkdir(parents=True, exist_ok=True)
     # The model sees a private working directory. The parent process alone publishes validated output.
@@ -107,14 +158,28 @@ def invoke(prompt, work):
         schema.write_text(dump(SCHEMA), encoding='utf8')
         args = [cli(), 'exec', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only', '--color', 'never',
                 '-C', name, '--output-schema', str(schema), '-o', str(response), '-']
-        run = subprocess.run(args, input=prompt.encode(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                             timeout=900, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        if run.returncode or not response.is_file():
-            diagnostics = run.stdout.decode('utf8', errors='replace').splitlines()
-            hint = next((line[:350] for line in reversed(diagnostics) if re.search(
-                r'^error\b|usage limit|limit reached|try again at|reconnect|usage quota|429|rate limit', line, re.I)), '')
-            raise RuntimeError(f'翻译服务未返回完整结果（{run.returncode}） {hint}'.strip())
-        return json.loads(response.read_text('utf-8-sig'))
+        with MODEL_REQUESTS.slot():
+            output = temp / 'cli.log'
+            try:
+                with output.open('wb') as log:
+                    run = subprocess.run(args, input=prompt.encode(), stdout=log, stderr=subprocess.STDOUT,
+                                         timeout=MODEL_TIMEOUT, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            except subprocess.TimeoutExpired:
+                raise RuntimeError(f'模型请求超时（{MODEL_TIMEOUT} 秒）') from None
+            if run.returncode or not response.is_file():
+                with output.open('rb') as log:
+                    log.seek(max(0, output.stat().st_size - 16384))
+                    diagnostics = log.read().decode('utf8', errors='replace').splitlines()
+                rate_limit = next((line for line in reversed(diagnostics) if re.search(
+                    r'\b429\s+Too Many Requests|\bstatus[:=]?\s*429\b|^error.*rate limit', line, re.I)), '')
+                if rate_limit:
+                    MODEL_REQUESTS.throttled()
+                hint = rate_limit or next((line for line in reversed(diagnostics) if re.search(
+                    r'^error\b|usage limit|limit reached|try again at|reconnect|usage quota', line, re.I)), '')
+                raise RuntimeError(f'翻译服务未返回完整结果（{run.returncode}） {hint[:350]}'.strip())
+            reply = json.loads(response.read_text('utf-8-sig'))
+            MODEL_REQUESTS.succeeded()
+            return reply
 
 
 def parts(paragraphs, missing):

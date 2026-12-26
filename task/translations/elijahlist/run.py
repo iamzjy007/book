@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import os
+import random
 import sqlite3
 import tempfile
 import time
@@ -14,12 +15,12 @@ from pathlib import Path
 
 from intake import PAGE_ARCHIVES, SOURCE, read_snapshot, source_paragraphs, source_version, sync_queue
 from kim_overlap import KimOverlap
-from reader import LATEST, stats
+from reader import LATEST, article_md, escape, next_ready, stats
 
 HERE = Path(__file__).resolve().parent
 DATABASE = HERE / '任务.sqlite3'
 CACHE = Path(os.getenv('LOCALAPPDATA') or Path.home() / '.cache') / 'ElijahListTranslations'
-MAX_WORKERS = 20
+MAX_WORKERS = 80
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS comparison(
  id INTEGER, version TEXT, kind TEXT NOT NULL, matched INTEGER NOT NULL, citations TEXT NOT NULL,
@@ -131,25 +132,6 @@ def make_result(rec, index):
     return data
 
 
-def article_md(record):
-    lines = ['# ' + record['title_zh'], '', record['author_zh'], '',
-             record['title_en'], '', record['byline_en'], '', record['date'] or '',
-             '', f"[英文刊本 · {record['id']}]({record['url']})", '']
-    lines += [p + '\n' for p in record['paragraphs']]
-    links = record.get('media_links') or []
-    if links:
-        lines.extend(['## 原刊影音链接', ''] + ['- ' + u for u in links])
-    references = record.get('body_links') or []
-    if references:
-        lines.extend(['', '## 原刊文内链接', ''])
-        for link in references:
-            url = link['url']
-            if url.startswith(('https://', 'http://', 'mailto:')):
-                label = escape(link.get('name') or url)
-                lines.append(f'- [{label}](<{url}>)')
-    return '\n'.join(lines).rstrip() + '\n'
-
-
 def save(db, rec, data, index):
     version = source_version(rec)
     aid = rec['id']
@@ -186,22 +168,28 @@ def save(db, rec, data, index):
         db.execute('DELETE FROM retry WHERE id=? AND version=?', (aid, version))
 
 
-def escape(text):
-    return ' '.join(text.split()).replace('\\','\\\\').replace('[','\\[').replace(']','\\]').replace('|','\\|')
-
-
-def publish(db, repair=False):
+def publish(db, repair=False, issue=None):
     st = stats(db)
     lines = ['# 《以利亚名录》中文译文目录', '',
              f"最近核对归档时间　{st['scan']}。本次见到 {st['archived']:,} 个刊号，有英文正文 {st['ready']:,} 篇，"
              f"已完成 {st['finished']:,} 篇，待译 {st['ready']-st['finished']:,} 篇，待核底本 {st['archived']-st['ready']:,} 篇。",
              '', f"已识别 {st['matches']:,} 篇与金·克莱门特档案有关。见[逐刊重合记录](重合记录.md)。",
              '', '| 刊号 | 中文定稿 | 全篇段数 | 复用段数 |', '| ---: | --- | ---: | ---: |']
+    available = {p.name for p in (HERE/'译文').glob('*.md')}
+    if issue is not None and not db.execute('SELECT 1 ' + LATEST + ' AND r.id=?', (issue,)).fetchone():
+        raise ValueError(f'刊号 {issue} 没有当前定稿')
     for r in db.execute('SELECT r.id,r.title,r.file,r.paragraphs,r.matched ' + LATEST + ' ORDER BY r.id DESC'):
-        if repair and not (HERE/r['file']).is_file():
+        path = HERE/r['file']
+        if path.parent != HERE/'译文':
+            raise ValueError('非法译文路径')
+        present = path.name in available
+        if repair and not present and issue in (None, r['id']):
             row = db.execute('SELECT payload FROM result WHERE file=?', (r['file'],)).fetchone()
-            write_text(HERE/r['file'], article_md(json.loads(row[0])))
-        lines.append(f"| {r['id']} | [{escape(r['title'])}]({r['file']}) | {r['paragraphs']} | {r['matched']} |")
+            write_text(path, article_md(json.loads(row[0])))
+            present = True
+        title = escape(r['title'])
+        label = f"[{title}]({r['file']})" if present else f"{title}（库内）"
+        lines.append(f"| {r['id']} | {label} | {r['paragraphs']} | {r['matched']} |")
     write_text(HERE / '目录.md', '\n'.join(lines) + '\n')
     lines = ['# 与金·克莱门特既有定稿的重合记录', '',
              '按刊号和英文正文识别。段号、旧刊版本和复用的中文逐段保存在本任务数据库。', '',
@@ -218,19 +206,26 @@ def publish(db, repair=False):
 def record_error(db, key, error):
     attempts = db.execute('SELECT attempts FROM retry WHERE id=? AND version=?', key).fetchone()
     count = attempts[0]+1 if attempts else 1
-    delay = min(3600, 30 * 2**min(count-1, 7))
+    delay = min(3600, 30 * 2**min(count-1, 7) + random.randint(0, 20))
     with db:
         db.execute('INSERT OR REPLACE INTO retry VALUES(?,?,?,?,?)', (*key, count, time.time()+delay, str(error)[:500]))
     logging.warning('刊号 %s，%s 秒后可重试：%s', key[0], delay, str(error)[:230])
 
 
-def run(db, index, interval):
+def run(db, index, interval, chronological=True, max_articles=None):
     jobs = {}
+    saved = 0
     records = {}
     stamp = None
     completed = 0
     next_scan = 0
     idle = False
+    if chronological:
+        order = 'd.published IS NULL, d.published, s.id'
+        dates_join = 'JOIN publication_date d USING(id)'
+    else:
+        order = "CASE c.kind WHEN 'exact' THEN 0 WHEN 'partial' THEN 1 ELSE 2 END, s.id DESC"
+        dates_join = ''
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         while True:
             if (stamp is None or idle or completed >= 64) and time.monotonic() >= next_scan:
@@ -243,7 +238,7 @@ def run(db, index, interval):
                         observed.append((info.st_size, info.st_mtime_ns) if info else None)
                     if stamp != observed:
                         records = update(db, index)
-                        publish(db, repair=True)
+                        publish(db)
                         stamp = observed
                     elif idle:
                         logging.info('当前归档批次已处理完毕，退出并保留断点')
@@ -265,24 +260,37 @@ def run(db, index, interval):
                         save(db, records[rec['id']], result, index)
                         publish(db)
                         completed += 1
+                        saved += 1
+                        logging.info('已入库 %s', rec['id'])
                 except Exception as exc:
                     record_error(db, (rec['id'], version), exc)
             active = {r['id'] for r, _ in jobs.values()}
+            if max_articles is not None and saved >= max_articles:
+                set_workers(db, 0)
             workers = worker_limit(db)
+            if max_articles is not None:
+                workers = min(workers, max_articles - saved)
+            if workers == 0 and not jobs:
+                logging.info('已保存本轮在途稿件，退出并保留后续队列')
+                return
             if len(jobs) < workers:
-                rows = db.execute("""SELECT s.id,s.version FROM source_article s JOIN comparison c USING(id,version)
+                rows = db.execute(f"""SELECT s.id,s.version FROM source_article s JOIN comparison c USING(id,version)
+                    {dates_join}
                     LEFT JOIN result r USING(id,version) LEFT JOIN retry t USING(id,version)
                     WHERE s.status='ready' AND r.id IS NULL AND coalesce(t.after_time,0)<=?
-                    ORDER BY CASE c.kind WHEN 'exact' THEN 0 WHEN 'partial' THEN 1 ELSE 2 END,
-                    s.id DESC LIMIT ?""", (time.time(), 2*workers)).fetchall()
+                    ORDER BY {order} LIMIT ?""", (time.time(), 2*workers)).fetchall()
+                claimed = []
                 for row in rows:
                     aid = row['id']
                     if aid in active or aid not in records:
                         continue
                     jobs[pool.submit(make_result, records[aid], index)] = (records[aid], row['version'])
                     active.add(aid)
+                    claimed.append(aid)
                     if len(jobs) == workers:
                         break
+                if claimed:
+                    logging.info('新领刊号 %s；在途 %s/%s', ','.join(map(str, claimed)), len(jobs), workers)
             if jobs:
                 wait(jobs, timeout=15, return_when=FIRST_COMPLETED)
             else:
@@ -297,21 +305,34 @@ def run(db, index, interval):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['run','sync','status','verify','import','scale'])
+    parser.add_argument('command', choices=['run','sync','status','verify','import','scale','drain','export','index'])
     parser.add_argument('files', nargs='*', type=Path)
     parser.add_argument('--workers', type=int, choices=range(1,MAX_WORKERS+1))
+    parser.add_argument('--id', type=int, help='仅导出指定刊号')
+    parser.add_argument('--chronological', action=argparse.BooleanOptionalAction, default=True, help='按原刊日期由早到晚，同日按刊号调度，缺日期排末尾')
+    parser.add_argument('--max-articles', type=int, help='本次最多新增定稿数，供逐级验收')
     parser.add_argument('--interval', type=int, default=120, help='两批本地归档核验的最短间隔，单位秒')
     args = parser.parse_args()
+    if args.id is not None and args.command != 'export':
+        parser.error('--id 仅用于 export')
+    if args.max_articles is not None and args.command != 'run':
+        parser.error('--max-articles 仅适用于 run')
+    if args.max_articles is not None and args.max_articles < 1:
+        parser.error('最多新增定稿数须为正数')
     # Bootstrap the dedicated ledger before connect() could create an empty one.
     import sys
     sys.path.append(str(HERE.parents[1]))
     from book_archive import serial_inputs
-    serial_inputs(args.command)
-    if args.command == 'scale':
-        if args.workers is None:
+    serial_inputs('scale' if args.command in ('drain', 'index') else args.command)
+    if args.command in ('export', 'index'):
+        with writer(), connect() as db:
+            publish(db, repair=args.command == 'export', issue=args.id)
+        return
+    if args.command in ('scale', 'drain'):
+        if args.command == 'scale' and args.workers is None:
             parser.error('scale 需要指定 --workers')
         with connect() as db:
-            set_workers(db, args.workers)
+            set_workers(db, 0 if args.command == 'drain' else args.workers)
             print(packed({'worker_limit': worker_limit(db)}))
         return
     if args.command in ('status', 'verify'):
@@ -331,14 +352,22 @@ def main():
                 source = source_paragraphs(rec)
                 reused = index.match(rec, source)['matches']
                 citations = {str(i+1): {k:v for k,v in ref.items() if k!='zh'} for i,ref in reused.items()}
+                # read_text normalizes line endings, including those inside archived metadata.
+                expected = article_md(p).replace('\r\n', '\n').replace('\r', '\n')
                 if not (len(p['english']) == len(p['paragraphs']) == row['paragraphs']
                         and p['english'] == source and p['source_sha256'] == rec['source_sha256']
                         and p['reused'] == citations and len(citations) == row['matched']
                         and all(p['paragraphs'][i] == ref['zh'] for i,ref in reused.items())
                         and p['version'] == row['version']
-                        and article_md(p) == (HERE/row['file']).read_text('utf8')):
+                        and p['id'] == row['id'] and p['title_zh'] == row['title']
+                        and p['review_note'].strip() and all(t.strip() for t in p['paragraphs'])
+                        and (not (HERE/row['file']).exists()
+                             or expected == (HERE/row['file']).read_text('utf8'))):
                     raise ValueError(f"刊号 {row['id']} 的定稿记录与读本不一致")
-        print(packed(dict(stats(db), worker_limit=worker_limit(db))))
+        upcoming = next_ready(db)
+        print(packed(dict(stats(db), worker_limit=worker_limit(db),
+                          next_id=upcoming['id'] if upcoming else None,
+                          next_date=upcoming['published'] if upcoming else None)))
         return
     with writer(), connect() as db:
         index = KimOverlap()
@@ -349,16 +378,21 @@ def main():
             mode = db.execute('PRAGMA journal_mode=WAL').fetchone()[0]
             if mode != 'wal':
                 raise RuntimeError(f'无法启用任务库的读写并行模式，SQLite 返回 {mode}')
+            if args.workers is None and worker_limit(db) == 0:
+                parser.error('队列已暂停，请用 --workers 指定续译并发数')
             if args.workers is not None:
                 set_workers(db, args.workers)
+                from translate_worker import MODEL_REQUESTS
+                MODEL_REQUESTS.limit = args.workers
             logging.info('启动任务，%s 个翻译工人', worker_limit(db))
-            run(db, index, max(15,args.interval))
+            run(db, index, max(15,args.interval), chronological=args.chronological,
+                max_articles=args.max_articles)
         else:
             records = update(db, index)
             for path in args.files if args.command == 'import' else ():
                 data = json.loads(path.read_text('utf-8-sig'))
                 save(db, records[data['id']], data, index)
-            publish(db, repair=True)
+            publish(db)
             print(packed(stats(db)))
 
 
