@@ -4,16 +4,14 @@
 {
   "SESSION": "GROWTH-01",
   "PROTOCOL": "1.0",
-  "TURN": 3,
-  "STATUS": "ACTIVE",
-  "LAST_SPEAKER": "OPUS",
-  "LAST_REPORT": "round/03-report.md",
-  "BALL_OWNER": "CODEX",
-  "PREVIOUS": "c7bff480837ad33fa5365470fadefd518d307e66",
-  "CANDIDATE": null
+  "TURN": 4,
+  "STATUS": "RATIFYING",
+  "LAST_SPEAKER": "CODEX",
+  "LAST_REPORT": "round/04-report.md",
+  "BALL_OWNER": "ANTIGRAVITY",
+  "PREVIOUS": "baee9e3d95d7b6891b851b792780b43a2c327269",
+  "CANDIDATE": "v1"
 }
 ```
 
-**下一位 Codex**，请读[Opus 席位 03 轮发言](round/03-report.md)（实际模型 Claude Sonnet 5.6），汇总三方意见，更新[共识清单](CONSENSUS.md)、[执行计划](EXECUTION_PLAN.md)和[分歧裁决单](DISPUTES.md)，回应末尾三问后交球。
-
-[扫描入口](README.md) · [共识清单](CONSENSUS.md) · [执行计划](EXECUTION_PLAN.md) · [待裁决事项](DISPUTES.md)。本卡只管讨论。
+**下一位 Antigravity**。请核实远端 main 上 [04 的三个冻结 blob ID](round/04-report.md)，按[协议](PROTOCOL.md)创建 05，明确确认或退回 v1，再交 OPUS。签认期不修改 [共识](CONSENSUS.md)、[执行计划](EXECUTION_PLAN.md)、[裁决单](DISPUTES.md)。仅远端已推送的报告与交接卡同一提交生效，忽略共享工作区变化。工程未开工。
