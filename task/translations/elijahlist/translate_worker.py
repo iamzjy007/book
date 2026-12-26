@@ -149,7 +149,7 @@ MODEL_REQUESTS = ModelRequests()
 MODEL_TIMEOUT = 360
 
 
-def invoke(prompt, work):
+def invoke(prompt, work, *, model=None):
     work.mkdir(parents=True, exist_ok=True)
     # The model sees a private working directory. The parent process alone publishes validated output.
     with tempfile.TemporaryDirectory(dir=work) as name:
@@ -158,6 +158,8 @@ def invoke(prompt, work):
         schema.write_text(dump(SCHEMA), encoding='utf8')
         args = [cli(), 'exec', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only', '--color', 'never',
                 '-C', name, '--output-schema', str(schema), '-o', str(response), '-']
+        if model:
+            args[2:2] = ['--model', model]
         with MODEL_REQUESTS.slot():
             output = temp / 'cli.log'
             try:
@@ -218,8 +220,8 @@ def validate(reply, paragraphs, indices, author):
     return reply
 
 
-def stage(folder, phase, prompt, paragraphs, indices, author):
-    path = folder / f'{phase}-{digest(prompt)}.json'
+def stage(folder, phase, prompt, paragraphs, indices, author, *, model=None):
+    path = folder / f'{phase}-{digest([model, prompt] if model else prompt)}.json'
     if path.exists():
         try:
             return validate(json.loads(path.read_text('utf8')), paragraphs, indices, author)
@@ -228,7 +230,8 @@ def stage(folder, phase, prompt, paragraphs, indices, author):
     warning = ''
     for attempt in range(3):
         try:
-            reply = validate(invoke(prompt + warning, folder), paragraphs, indices, author)
+            options = {'model': model} if model else {}
+            reply = validate(invoke(prompt + warning, folder, **options), paragraphs, indices, author)
         except (KeyError, TypeError, ValueError) as error:
             if attempt == 2:
                 raise

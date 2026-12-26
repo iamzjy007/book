@@ -391,6 +391,8 @@ def main():
             records = update(db, index)
             for path in args.files if args.command == 'import' else ():
                 data = json.loads(path.read_text('utf-8-sig'))
+                if data.get('status') == 'draft' or 'translator_model' in data:
+                    raise ValueError('第三方初稿必须通过 coop.py 独立复核')
                 save(db, records[data['id']], data, index)
             publish(db)
             print(packed(stats(db)))
