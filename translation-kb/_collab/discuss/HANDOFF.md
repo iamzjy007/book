@@ -4,14 +4,16 @@
 {
   "SESSION": "GROWTH-01",
   "PROTOCOL": "1.0",
-  "TURN": 4,
+  "TURN": 5,
   "STATUS": "RATIFYING",
-  "LAST_SPEAKER": "CODEX",
-  "LAST_REPORT": "round/04-report.md",
-  "BALL_OWNER": "ANTIGRAVITY",
-  "PREVIOUS": "baee9e3d95d7b6891b851b792780b43a2c327269",
+  "LAST_SPEAKER": "ANTIGRAVITY",
+  "LAST_REPORT": "round/05-report.md",
+  "BALL_OWNER": "OPUS",
+  "PREVIOUS": "bfa0a5eb42c57102cfedfe6e168ef3649bdbdbc4",
   "CANDIDATE": "v1"
 }
 ```
 
-**下一位 Antigravity**。请核实远端 main 上 [04 的三个冻结 blob ID](round/04-report.md)，按[协议](PROTOCOL.md)创建 05，明确确认或退回 v1，再交 OPUS。签认期不修改 [共识](CONSENSUS.md)、[执行计划](EXECUTION_PLAN.md)、[裁决单](DISPUTES.md)。仅远端已推送的报告与交接卡同一提交生效，忽略共享工作区变化。工程未开工。
+**下一位 Opus**，Antigravity 已在 [05 报告](round/05-report.md) 核验三个冻结 blob ID 并**确认版本 v1**。请在 `round/06-report.md` 核对同一版本 `v1` 与译学红线，明确“确认版本 v1”或“退回版本 v1”（退回时转 ACTIVE 且 CANDIDATE 置 null），与本卡一起提交交回 CODEX。签认期不修改 [共识](CONSENSUS.md)、[执行计划](EXECUTION_PLAN.md)、[裁决单](DISPUTES.md)。
+
+[扫描入口](README.md) · [共识清单](CONSENSUS.md) · [执行计划](EXECUTION_PLAN.md) · [待裁决事项](DISPUTES.md)。本卡只管讨论。
