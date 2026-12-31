@@ -20,15 +20,22 @@ NO_PROXY = urllib.request.ProxyHandler({})
 UA = {"User-Agent": "book-updater/1.0"}
 
 
-def wp_get(url: str, timeout: int = 40):
-    for opener in (urllib.request.build_opener(NO_PROXY), urllib.request.build_opener(PROXY)):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with opener.open(req, timeout=timeout) as resp:
-                return json.loads(resp.read()), resp.headers
-        except (urllib.error.URLError, TimeoutError, OSError):
-            continue
-    raise RuntimeError(url)
+def wp_get(url: str, timeout: int = 90):
+    """Prefer local proxy 127.0.0.1:10808; retry before direct."""
+    import time
+
+    openers = (urllib.request.build_opener(PROXY), urllib.request.build_opener(NO_PROXY))
+    last_err: Exception | None = None
+    for opener in openers:
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request(url, headers=UA)
+                with opener.open(req, timeout=timeout) as resp:
+                    return json.loads(resp.read()), resp.headers
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as e:
+                last_err = e
+                time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"{url} ({last_err})")
 
 
 def wp_paginate(base_url: str):
@@ -45,6 +52,88 @@ def wp_paginate(base_url: str):
             break
         page += 1
     return items
+
+
+DYDI_API = "https://dyd-intl.com/wp-json/wp/v2/posts?categories=43"
+DYDI_CACHE_DIR = ROOT / "translation-kb" / "cache" / "dydi_wp"
+
+
+def load_dydi_cache_posts() -> list[dict]:
+    posts: list[dict] = []
+    if not DYDI_CACHE_DIR.is_dir():
+        return posts
+    for path in sorted(DYDI_CACHE_DIR.glob("*.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(raw, list):
+            posts.extend(raw)
+        elif isinstance(raw, dict) and "id" in raw:
+            posts.append(raw)
+    by_id = {p["id"]: p for p in posts}
+    return list(by_id.values())
+
+
+def dydi_rest_available() -> bool:
+    """DYDI often breaks TLS via 127.0.0.1:10808; one quick probe avoids multi-minute retries."""
+    url = f"{DYDI_API}&per_page=1&page=1"
+    opener = urllib.request.build_opener(PROXY)
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with opener.open(req, timeout=20) as resp:
+            json.loads(resp.read())
+        return True
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
+        return False
+
+
+def fetch_dydi_new_posts(known_urls: set[str]) -> list[dict]:
+    """Full asc pagination when possible; else desc pages + optional translation-kb/cache/dydi_wp/*.json."""
+    rest_ok = dydi_rest_available()
+    if rest_ok:
+        try:
+            all_items = wp_paginate(DYDI_API)
+            return [p for p in all_items if p["link"].rstrip("/") + "/" not in known_urls]
+        except RuntimeError as err:
+            print(f"DYDI 全量 REST 失败 ({err})，改试从新到旧分页…")
+    else:
+        print("DYDI REST 不可用（代理/SSL），跳过全量拉取…")
+
+    new_by_id: dict[int, dict] = {}
+    page = 1
+    while rest_ok:
+        url = f"{DYDI_API}&per_page=20&page={page}&orderby=date&order=desc"
+        try:
+            data, headers = wp_get(url, timeout=25)
+        except RuntimeError:
+            break
+        if not data:
+            break
+        stop = False
+        for p in data:
+            u = p["link"].rstrip("/") + "/"
+            if u in known_urls:
+                stop = True
+                break
+            new_by_id[p["id"]] = p
+        if stop:
+            break
+        total_pages = int(headers.get("X-WP-TotalPages", 1))
+        if page >= total_pages:
+            break
+        page += 1
+
+    for p in load_dydi_cache_posts():
+        u = p["link"].rstrip("/") + "/"
+        if u not in known_urls:
+            new_by_id[p["id"]] = p
+
+    if not new_by_id:
+        raise RuntimeError(
+            "DYDI 无法获取新篇目（REST 经 10808 代理 SSL 失败）。"
+            f"请将 WP JSON 放入 {DYDI_CACHE_DIR} 后重试。"
+        )
+    if DYDI_CACHE_DIR.is_dir() and any(DYDI_CACHE_DIR.glob("*.json")):
+        print(f"DYDI 已合并本地缓存 {DYDI_CACHE_DIR}")
+    return sorted(new_by_id.values(), key=lambda p: p["date"])
 
 
 def html_to_text(html: str) -> str:
@@ -155,8 +244,7 @@ def main() -> None:
 
     known_dydi = existing_urls(dydi_path)
     n_dydi = last_chapter_num(dydi_path)
-    dydi_all = wp_paginate("https://dyd-intl.com/wp-json/wp/v2/posts?categories=43")
-    dydi_new = [p for p in dydi_all if p["link"].rstrip("/") + "/" not in known_dydi]
+    dydi_new = fetch_dydi_new_posts(known_dydi)
     dydi_blocks = []
     for p in dydi_new:
         n_dydi += 1
