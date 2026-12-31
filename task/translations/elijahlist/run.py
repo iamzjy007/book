@@ -15,6 +15,7 @@ from pathlib import Path
 
 from intake import PAGE_ARCHIVES, SOURCE, read_snapshot, source_paragraphs, source_version, sync_queue
 from kim_overlap import KimOverlap
+import handoff
 from reader import LATEST, article_md, escape, next_ready, stats
 
 HERE = Path(__file__).resolve().parent
@@ -82,6 +83,7 @@ def connect():
     db = sqlite3.connect(DATABASE, timeout=30)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
+    db.execute(handoff.TABLE)
     return db
 
 
@@ -127,7 +129,11 @@ def make_result(rec, index):
                     review_note='同刊号、题名、署名和全部英文段落与金·克莱门特档案逐段吻合，沿用已审定译文。')
     else:
         previous = {i: m['zh'] for i, m in match['matches'].items()}
-        data = translate_article({**rec, 'paragraphs': paragraphs}, CACHE / 'work', previous=previous)
+        checkpoint = rec.get('_handoff')
+        if checkpoint and checkpoint['state'] == 'draft':
+            data = handoff.review(checkpoint, rec, paragraphs, previous, CACHE / 'work')
+        else:
+            data = translate_article({**rec, 'paragraphs': paragraphs}, CACHE / 'work', previous=previous)
     data['version'] = source_version(rec)
     return data
 
@@ -284,7 +290,9 @@ def run(db, index, interval, chronological=True, max_articles=None):
                     aid = row['id']
                     if aid in active or aid not in records:
                         continue
-                    jobs[pool.submit(make_result, records[aid], index)] = (records[aid], row['version'])
+                    packet = handoff.get(db, aid, row['version'])
+                    article = dict(records[aid], _handoff=packet)
+                    jobs[pool.submit(make_result, article, index)] = (records[aid], row['version'])
                     active.add(aid)
                     claimed.append(aid)
                     if len(jobs) == workers:
@@ -364,8 +372,15 @@ def main():
                         and (not (HERE/row['file']).exists()
                              or expected == (HERE/row['file']).read_text('utf8'))):
                     raise ValueError(f"刊号 {row['id']} 的定稿记录与读本不一致")
+            if handoff.exists(db):
+                for aid, version in db.execute('SELECT h.id,h.version FROM handoff h JOIN source_article s USING(id,version)'):
+                    item = handoff.get(db, aid, version)
+                    rec = sources[aid]
+                    if source_version(rec) != version:
+                        raise ValueError(f'断点底本已改变 {aid}')
+                    handoff.validate(item, rec, source_paragraphs(rec))
         upcoming = next_ready(db)
-        print(packed(dict(stats(db), worker_limit=worker_limit(db),
+        print(packed(dict(stats(db), worker_limit=worker_limit(db), drafts=handoff.counts(db),
                           next_id=upcoming['id'] if upcoming else None,
                           next_date=upcoming['published'] if upcoming else None)))
         return

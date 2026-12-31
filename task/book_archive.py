@@ -358,6 +358,20 @@ def serial_inputs(command):
     """On a new machine retrieve only the dependencies needed by this entry point."""
     store=state.store_dir()
     required={"elijah-work":[TASK/"translations/elijahlist/任务.sqlite3"]}
+    ledger = required["elijah-work"][0]
+    dependencies = store/"archives/dependencies.json"
+    if ledger.is_file() and dependencies.is_file():
+        entry = state.read_json(dependencies).get("elijah-work", {})
+        if entry.get("checkpoint_rows"):
+            from translations.elijahlist import handoff
+            with closing(state.connect(ledger)) as db:
+                installed = handoff.exists(db) and db.execute("SELECT count(*) FROM handoff").fetchone()[0]
+            if not installed:
+                (store/".work").mkdir(exist_ok=True)
+                with tempfile.TemporaryDirectory(dir=store/".work") as td:
+                    root = Path(td)
+                    materialize(store, "elijah-work", root, root/"workers")
+                    handoff.merge_snapshot(ledger, root/"task/translations/elijahlist/任务.sqlite3")
     if command not in ("status","scale","resume","export","index"):
         required["elijah-inputs"]=[TASK/"sources/elijahlist"/n for n in ("articles.jsonl","published-pages.zip","index-manifest.jsonl")]
         required["kim-reuse"]=[TASK/"translations/kim-clement"/g/n for g in assets.REUSE for n in assets.PARALLEL_FILES]

@@ -2,6 +2,14 @@
 
 双模型协作请先读[第三方初译操作指南](COLLABORATION.md)。协作时只用 `coop.py` 领取、交稿与独立复核，保持原自动翻译队列暂停。
 
+## 从已归档初稿接续
+
+从 bookRelease 主分支更新 archives/dependencies.json，再执行本页的 status 和 verify。自 elijah-work-20261231-9104 起，私有附件中的任务.sqlite3 同时保存定稿和 handoff 断点表。首次空目录自动还原，兼容的旧专库首次接手时只补缺失行。如遇同版本定稿冲突或底本版本不同，程序会停止并保留旧库。请勿覆盖原库。旧程序不识别初稿，先更新 book。
+
+状态中 finished 为定稿，drafts 是尚未定稿的已存初稿数。仍须初译的篇数等于 ready 减去 finished 和 drafts。按 id 与 version 对齐 source_article、handoff 和 result，已有 result 优先。handoff.payload 为 JSON，含底本、可用初稿、问题说明和已有审校线索。旧 review 属未验收材料。恢复不会启动翻译。明确续译后，run 直接对照英文和知识库复校已有分组初稿，初译队列只处理没有该版本初稿的刊号。协作派发也会跳过该版本初稿。
+
+本次快照为 9,104 篇定稿、1,414 篇待复校、2,018 篇待初译。701、705 已恢复未认领。缺日期排末尾。多人协作时先查看私仓 drafts/elijahlist 的实时认领状态，不要同时运行独立翻译和外部派发。恢复范围是书稿与断点，不含外部供应商的账户、会话和本机常驻调度器。
+
 ## 接手与恢复
 
 以私仓 `bookRelease/archives/dependencies.json` 指向的 `elijah-work` 为最新交接快照。任务专库保存每个刊号、底本版本、逐段英文、中文定稿、复核说明与复用出处。队列默认按原刊日期从早到晚，同日按刊号升序，缺日期的最后处理。并发交稿可能乱序，按专库的待译记录接续。

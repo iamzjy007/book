@@ -14,12 +14,13 @@ from contextlib import closing
 from pathlib import Path
 
 import run
+import handoff
 import translate_worker as kb
 
 REMOTE = "https://github.com/iamzjy007/bookRelease.git"
 BRANCH = "refs/heads/drafts/elijahlist"
 MODEL = "gpt-6.3-astra"
-PILOT = (35, 36, 38)
+WINDOW = 60
 ROOT = Path(
     os.environ.get(
         "ELIJAH_COOP_HOME",
@@ -210,6 +211,9 @@ def tasks_for(db, amount, excluded):
         WHERE s.status='ready' AND r.id IS NULL
         ORDER BY d.published IS NULL,d.published,s.id""")
     selected = []
+    if handoff.exists(db):
+        excluded = set(excluded) | {r[0] for r in db.execute(
+            "SELECT h.id FROM handoff h JOIN source_article s USING(id,version) WHERE h.phase='draft'")}
     for aid, version in rows:
         if aid not in excluded:
             selected.append((aid, version))
@@ -220,9 +224,7 @@ def tasks_for(db, amount, excluded):
 
 def assign(db, board, records):
     jobs = board["jobs"]
-    done = {r[0] for r in db.execute("SELECT r.id " + run.LATEST)}
-    # Do not expand the pilot until all three versions have local, verified results.
-    target = 60 if set(PILOT) <= done else len(set(PILOT) - done)
+    target = WINDOW
     if len(jobs) >= target:
         return {}
     files = {}
@@ -269,6 +271,7 @@ def claim(worker, count, dest):
                 else template(task),
             )
         print(job["id"], draft, job.get("reason", ""))
+    return board
 
 
 def submit(worker, paths):
@@ -498,7 +501,7 @@ def main():
         if args.command == "status":
             print("待办", [(j["id"], j["state"], j.get("owner", "")) for j in board["jobs"]])
             return
-        if not states["submitted"] and board["jobs"]:
+        if not states["submitted"] and len(board["jobs"]) >= WINDOW:
             return
     sys.path.append(str(run.HERE.parents[1]))
     from book_archive import serial_inputs
@@ -514,7 +517,7 @@ def main():
             require(not git("ls-remote", REMOTE, BRANCH).stdout, "初稿分支已存在")
             board = {"jobs": []}
             files = assign(db, board, records)
-            require(push(None, board, files, "Dispatch initial Elijah List pilot"), "分支已存在")
+            require(push(None, board, files, "Dispatch Elijah List assignments"), "分支已存在")
         else:
             board = review(db, records, run.KimOverlap(), args.count)
         print("queue", [(j["id"], j["state"]) for j in board["jobs"]])
